@@ -154,470 +154,8 @@
                         <input id="section-search-input" type="text" placeholder="Search sections by name or use (e.g. math, quizzes)..." class="flex h-9 w-full rounded-md border border-zinc-700 bg-zinc-900/90 px-3 py-1 text-xs text-white placeholder:text-zinc-400 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-500" />
                     </div>
 
-                    <!-- Draggable Sections Container -->
-                    <div id="sections-container" class="flex flex-col gap-4 w-full">
-
-                        <!-- DecimalHero Section -->
-                        <div draggable="true" data-section-id="decimalhero" data-section-title="DecimalHero" data-section-use="math calculations decimals" class="draggable-section flex flex-col items-center w-full border border-purple-500/50 rounded-xl p-3 bg-purple-950/10">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="decimalhero-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-purple-300/60 hover:text-purple-300" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-purple-300 flex items-center gap-2">DecimalHero <span class="text-xs font-normal text-zinc-400 normal-case">(math calculations)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-purple-300 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="decimalhero-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-purple-500/30 my-2" />
-                                <div id="decimalhero-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="decimalhero${i}" class="dh-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-purple-600 text-white hover:bg-purple-500 h-8 px-2 transition cursor-pointer gap-1"><svg class="w-3.5 h-3.5 text-purple-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg><span>DecimalHero ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mathalley Section -->
-                        <div draggable="true" data-section-id="mathalley" data-section-title="Mathalley" data-section-use="arithmetic practice numbers" class="draggable-section flex flex-col items-center w-full border border-orange-500/60 rounded-xl p-3 bg-orange-500/5">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="mathalley-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-orange-400/60 hover:text-orange-400" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-orange-400 flex items-center gap-2">Mathalley <span class="text-xs font-normal text-zinc-400 normal-case">(arithmetic practice)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-orange-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="mathalley-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-orange-500/30 my-2" />
-                                <div id="mathalley-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="mathalley${i}" class="ma-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-orange-500 text-white hover:bg-orange-400 h-8 px-2 transition cursor-pointer gap-1 font-semibold"><svg class="w-3.5 h-3.5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span>Mathalley ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- ThatQuiz Section -->
-                        <div draggable="true" data-section-id="thatquiz" data-section-title="ThatQuiz" data-section-use="testing quizzes exams" class="draggable-section flex flex-col items-center w-full border border-pink-500/60 rounded-xl p-3 bg-pink-950/10">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="thatquiz-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-pink-400/60 hover:text-pink-400" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-pink-400 flex items-center gap-2">ThatQuiz <span class="text-xs font-normal text-zinc-400 normal-case">(online testing and quizzes)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-pink-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="thatquiz-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-pink-500/30 my-2" />
-                                <div id="thatquiz-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="thatquiz${i}" class="tq-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-pink-600 text-white hover:bg-pink-500 h-8 px-2 transition cursor-pointer gap-1"><svg class="w-3.5 h-3.5 text-pink-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg><span>ThatQuiz ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mathigon Section -->
-                        <div draggable="true" data-section-id="mathigon" data-section-title="Mathigon" data-section-use="geometry interactive learning textbooks" class="draggable-section flex flex-col items-center w-full border border-teal-500/60 rounded-xl p-3 bg-teal-950/10">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="mathigon-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-teal-400/60 hover:text-teal-400" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-teal-400 flex items-center gap-2">Mathigon <span class="text-xs font-normal text-zinc-400 normal-case">(interactive geometry textbook)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-teal-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="mathigon-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-teal-500/30 my-2" />
-                                <div id="mathigon-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="mathigon${i}" class="mg-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-teal-600 text-white hover:bg-teal-500 h-8 px-2 transition cursor-pointer gap-1"><svg class="w-3.5 h-3.5 text-teal-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg><span>Mathigon ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Polypad Section -->
-                        <div draggable="true" data-section-id="polypad" data-section-title="Polypad" data-section-use="visual manipulatives workspace" class="draggable-section flex flex-col items-center w-full border border-indigo-500/60 rounded-xl p-3 bg-indigo-950/10">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="polypad-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-indigo-400/60 hover:text-indigo-400" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-indigo-400 flex items-center gap-2">Polypad <span class="text-xs font-normal text-zinc-400 normal-case">(visual manipulatives workspace)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-indigo-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="polypad-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-indigo-500/30 my-2" />
-                                <div id="polypad-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="polypad${i}" class="pp-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-indigo-600 text-white hover:bg-indigo-500 h-8 px-2 transition cursor-pointer gap-1"><svg class="w-3.5 h-3.5 text-indigo-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg><span>Polypad ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Topmarks Section -->
-                        <div draggable="true" data-section-id="topmarks" data-section-title="Topmarks" data-section-use="educational games resources" class="draggable-section flex flex-col items-center w-full border border-sky-500/60 rounded-xl p-3 bg-sky-950/10">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="topmarks-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-sky-400/60 hover:text-sky-400" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-sky-400 flex items-center gap-2">Topmarks <span class="text-xs font-normal text-zinc-400 normal-case">(educational web games)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-sky-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="topmarks-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-sky-500/30 my-2" />
-                                <div id="topmarks-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="topmarks${i}" class="tm-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-sky-600 text-white hover:bg-sky-500 h-8 px-2 transition cursor-pointer gap-1"><svg class="w-3.5 h-3.5 text-sky-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg><span>Topmarks ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Wyzant Section -->
-                        <div draggable="true" data-section-id="wyzant" data-section-title="Wyzant" data-section-use="tutoring study guides formulas" class="draggable-section flex flex-col items-center w-full border border-emerald-500/60 rounded-xl p-3 bg-emerald-950/10">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="wyzant-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-emerald-400/60 hover:text-emerald-400" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-emerald-400 flex items-center gap-2">Wyzant <span class="text-xs font-normal text-zinc-400 normal-case">(tutoring formulas and guides)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-emerald-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="wyzant-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-emerald-500/30 my-2" />
-                                <div id="wyzant-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="wyzant${i}" class="wz-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-emerald-600 text-white hover:bg-emerald-500 h-8 px-2 transition cursor-pointer gap-1"><svg class="w-3.5 h-3.5 text-emerald-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg><span>Wyzant ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Smartwork Section -->
-                        <div draggable="true" data-section-id="smartwork" data-section-title="Smartwork" data-section-use="homework problem sets" class="draggable-section flex flex-col items-center w-full border border-violet-500/60 rounded-xl p-3 bg-violet-950/10">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="smartwork-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-violet-400/60 hover:text-violet-400" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-violet-400 flex items-center gap-2">Smartwork <span class="text-xs font-normal text-zinc-400 normal-case">(online homework portal)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-violet-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="smartwork-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-violet-500/30 my-2" />
-                                <div id="smartwork-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="smartwork${i}" class="sw-sec-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-violet-600 text-white hover:bg-violet-500 h-8 px-2 transition cursor-pointer gap-1"><svg class="w-3.5 h-3.5 text-violet-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg><span>Smartwork ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Edfinity Section -->
-                        <div draggable="true" data-section-id="edfinity" data-section-title="Edfinity" data-section-use="stem homework assessments" class="draggable-section flex flex-col items-center w-full border border-cyan-500/60 rounded-xl p-3 bg-cyan-950/10">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="edfinity-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-cyan-400/60 hover:text-cyan-400" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-cyan-400 flex items-center gap-2">Edfinity <span class="text-xs font-normal text-zinc-400 normal-case">(STEM course assignments)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-cyan-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="edfinity-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-cyan-500/30 my-2" />
-                                <div id="edfinity-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="edfinity${i}" class="ef-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-cyan-600 text-white hover:bg-cyan-500 h-8 px-2 transition cursor-pointer gap-1"><svg class="w-3.5 h-3.5 text-cyan-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg><span>Edfinity ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- DeckToys Section -->
-                        <div draggable="true" data-section-id="decktoys" data-section-title="DeckToys" data-section-use="learning paths gamification" class="draggable-section flex flex-col items-center w-full border border-amber-500/60 rounded-xl p-3 bg-amber-950/10">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="decktoys-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-amber-400/60 hover:text-amber-400" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-amber-400 flex items-center gap-2">DeckToys <span class="text-xs font-normal text-zinc-400 normal-case">(gamified learning paths)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-amber-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="decktoys-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-amber-500/30 my-2" />
-                                <div id="decktoys-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="decktoys${i}" class="dt-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-amber-600 text-white hover:bg-amber-500 h-8 px-2 transition cursor-pointer gap-1"><svg class="w-3.5 h-3.5 text-amber-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>DeckToys ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- SplashLearn Section -->
-                        <div draggable="true" data-section-id="splashlearn" data-section-title="SplashLearn" data-section-use="math reading games kids" class="draggable-section flex flex-col items-center w-full border border-lime-500/60 rounded-xl p-3 bg-lime-950/10">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="splashlearn-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-lime-400/60 hover:text-lime-400" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-lime-400 flex items-center gap-2">SplashLearn <span class="text-xs font-normal text-zinc-400 normal-case">(fun math and reading games)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-lime-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="splashlearn-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-lime-500/30 my-2" />
-                                <div id="splashlearn-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="splashlearn${i}" class="sl-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-lime-600 text-white hover:bg-lime-500 h-8 px-2 transition cursor-pointer gap-1"><svg class="w-3.5 h-3.5 text-lime-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>SplashLearn ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Plotly Section -->
-                        <div draggable="true" data-section-id="plotly" data-section-title="Plotly" data-section-use="data visualization graphing" class="draggable-section flex flex-col items-center w-full border border-blue-500/60 rounded-xl p-3 bg-blue-950/10">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="plotly-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-blue-400/60 hover:text-blue-400" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-blue-400 flex items-center gap-2">Plotly <span class="text-xs font-normal text-zinc-400 normal-case">(data visualization and graphs)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-blue-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="plotly-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-blue-500/30 my-2" />
-                                <div id="plotly-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="plotly${i}" class="pl-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-blue-600 text-white hover:bg-blue-500 h-8 px-2 transition cursor-pointer gap-1"><svg class="w-3.5 h-3.5 text-blue-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg><span>Plotly ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Math3D Section -->
-                        <div draggable="true" data-section-id="math3d" data-section-title="Math3D" data-section-use="three dimensional graphing" class="draggable-section flex flex-col items-center w-full border border-fuchsia-500/60 rounded-xl p-3 bg-fuchsia-950/10">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="math3d-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-fuchsia-400/60 hover:text-fuchsia-400" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-fuchsia-400 flex items-center gap-2">Math3D <span class="text-xs font-normal text-zinc-400 normal-case">(three-dimensional plotting)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-fuchsia-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="math3d-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-fuchsia-500/30 my-2" />
-                                <div id="math3d-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="math3d${i}" class="m3d-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-fuchsia-600 text-white hover:bg-fuchsia-500 h-8 px-2 transition cursor-pointer gap-1"><svg class="w-3.5 h-3.5 text-fuchsia-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg><span>Math3D ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Excalidraw Section -->
-                        <div draggable="true" data-section-id="excalidraw" data-section-title="Excalidraw" data-section-use="sketching whiteboarding brainstorming" class="draggable-section flex flex-col items-center w-full border border-yellow-500/60 rounded-xl p-3 bg-yellow-950/10">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="excalidraw-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-yellow-400/60 hover:text-yellow-400" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-yellow-400 flex items-center gap-2">Excalidraw <span class="text-xs font-normal text-zinc-400 normal-case">(virtual whiteboarding)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-yellow-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="excalidraw-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-yellow-500/30 my-2" />
-                                <div id="excalidraw-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="excalidraw${i}" class="ex-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-yellow-600 text-white hover:bg-yellow-500 h-8 px-2 transition cursor-pointer gap-1"><svg class="w-3.5 h-3.5 text-yellow-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg><span>Excalidraw ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Flippity Section -->
-                        <div draggable="true" data-section-id="flippity" data-section-title="Flippity" data-section-use="flashcards randomizers trivia" class="draggable-section flex flex-col items-center w-full border border-orange-400/60 rounded-xl p-3 bg-orange-950/10">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="flippity-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-orange-300/60 hover:text-orange-300" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-orange-300 flex items-center gap-2">Flippity <span class="text-xs font-normal text-zinc-400 normal-case">(flashcards and randomizers)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-orange-300 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="flippity-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-orange-400/30 my-2" />
-                                <div id="flippity-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="flippity${i}" class="fl-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-orange-500 text-white hover:bg-orange-400 h-8 px-2 transition cursor-pointer gap-1"><svg class="w-3.5 h-3.5 text-orange-100 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg><span>Flippity ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Wordwall Section -->
-                        <div draggable="true" data-section-id="wordwall" data-section-title="Wordwall" data-section-use="interactive vocabulary matching games" class="draggable-section flex flex-col items-center w-full border border-blue-400/60 rounded-xl p-3 bg-blue-950/10">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="wordwall-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-blue-300/60 hover:text-blue-300" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-blue-300 flex items-center gap-2">Wordwall <span class="text-xs font-normal text-zinc-400 normal-case">(interactive word games)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-blue-300 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="wordwall-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-blue-400/30 my-2" />
-                                <div id="wordwall-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="wordwall${i}" class="ww-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-blue-500 text-white hover:bg-blue-400 h-8 px-2 transition cursor-pointer gap-1"><svg class="w-3.5 h-3.5 text-blue-100 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 10h16M10 4v16"/></svg><span>Wordwall ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- SageMath Section -->
-                        <div draggable="true" data-section-id="sagemath" data-section-title="SageMath" data-section-use="advanced algebraic computations python" class="draggable-section flex flex-col items-center w-full border border-rose-500/60 rounded-xl p-3 bg-rose-950/10">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="sagemath-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-rose-400/60 hover:text-rose-400" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-rose-400 flex items-center gap-2">SageMath <span class="text-xs font-normal text-zinc-400 normal-case">(advanced math software)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-rose-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="sagemath-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-rose-500/30 my-2" />
-                                <div id="sagemath-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="sagemath${i}" class="sm-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-rose-600 text-white hover:bg-rose-500 h-8 px-2 transition cursor-pointer gap-1"><svg class="w-3.5 h-3.5 text-rose-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg><span>SageMath ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- BookWidgets Section -->
-                        <div draggable="true" data-section-id="bookwidgets" data-section-title="BookWidgets" data-section-use="digital worksheets quizzes exercises" class="draggable-section flex flex-col items-center w-full border border-teal-400/60 rounded-xl p-3 bg-teal-950/10">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="bookwidgets-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-teal-300/60 hover:text-teal-300" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-teal-300 flex items-center gap-2">BookWidgets <span class="text-xs font-normal text-zinc-400 normal-case">(digital course widgets)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-teal-300 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="bookwidgets-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-teal-400/30 my-2" />
-                                <div id="bookwidgets-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="bookwidgets${i}" class="bw-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-teal-600 text-white hover:bg-teal-500 h-8 px-2 transition cursor-pointer gap-1"><svg class="w-3.5 h-3.5 text-teal-100 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg><span>BookWidgets ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- CanFigureIt Section -->
-                        <div draggable="true" data-section-id="canfigureit" data-section-title="CanFigureIt" data-section-use="geometry proofs reasoning" class="draggable-section flex flex-col items-center w-full border border-sky-400/60 rounded-xl p-3 bg-sky-950/10">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="canfigureit-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-sky-300/60 hover:text-sky-300" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-sky-300 flex items-center gap-2">CanFigureIt <span class="text-xs font-normal text-zinc-400 normal-case">(geometry proofs and reasoning)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-sky-300 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="canfigureit-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-sky-400/30 my-2" />
-                                <div id="canfigureit-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="canfigureit${i}" class="cfi-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-sky-500 text-white hover:bg-sky-400 h-8 px-2 transition cursor-pointer gap-1"><svg class="w-3.5 h-3.5 text-sky-100 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>CanFigureIt ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mathspace Section -->
-                        <div draggable="true" data-section-id="mathspace" data-section-title="Mathspace" data-section-use="online interactive math platform" class="draggable-section flex flex-col items-center w-full border border-emerald-400/60 rounded-xl p-3 bg-emerald-950/10">
-                            <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="mathspace-content">
-                                <div class="flex items-center gap-2">
-                                    <span class="drag-handle cursor-grab active:cursor-grabbing text-emerald-300/60 hover:text-emerald-300" title="Drag to reorder">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
-                                    </span>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-emerald-300 flex items-center gap-2">Mathspace <span class="text-xs font-normal text-zinc-400 normal-case">(online interactive math platform)</span></h2>
-                                </div>
-                                <svg class="toggle-chevron w-4 h-4 text-emerald-300 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                            </div>
-                            <div id="mathspace-content" class="w-full flex flex-col transition-all duration-200">
-                                <hr class="w-full border-emerald-400/30 my-2" />
-                                <div id="mathspace-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
-                                    <script>
-                                        for(let i=1; i<=12; i++) {
-                                            document.write(`<button data-key="mathspace${i}" class="ms-btn inline-flex items-center justify-center rounded-xl text-xs font-medium bg-emerald-500 text-white hover:bg-emerald-400 h-8 px-2 transition cursor-pointer gap-1"><svg class="w-3.5 h-3.5 text-emerald-100 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg><span>Mathspace ${i}</span></button>`);
-                                        }
-                                    </script>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
+                    <!-- Draggable Sections Container (Populated dynamically in exact LINK_PRESETS order) -->
+                    <div id="sections-container" class="flex flex-col gap-4 w-full"></div>
                 </div>
             </div>
         </div>
@@ -731,290 +269,615 @@
 
     <script>
         // =========================================================================
-        // EDIT INDIVIDUAL BUTTON LINKS HERE
-        // Change the "url" (and optionally "label") for any button below.
+        // EDIT SECTIONS AND INDIVIDUAL BUTTON LINKS HERE
+        // Both the sections and the buttons inside them render in the exact order
+        // listed below! You can reorder, add, or remove buttons or entire sections.
         // =========================================================================
-        const LINK_PRESETS = {
-            // DecimalHero
-            decimalhero1:  { url: "https://web.cloudmoonapp.com/",  label: "DecimalHero 1" },
-            decimalhero2:  { url: "https://cloudmoonapp.com/",  label: "DecimalHero 2" },
-            decimalhero3:  { url: "https://geometry.today/",  label: "DecimalHero 3" },
-            decimalhero4:  { url: "https://cloudmoonapp.pages.dev/",  label: "DecimalHero 4" },
-            decimalhero5:  { url: "https://2610moon.firebaseapp.com/",  label: "DecimalHero 5" },
-            decimalhero6:  { url: "https://cdn.jsdelivr.net/gh/CloudMoonApp/web@main/260420.svg/",  label: "DecimalHero 6" },
-            decimalhero7:  { url: "https://cdn.jsdelivr.net/gh/CloudMoonApp/web@main/260430.svg/",  label: "DecimalHero 7" },
-            decimalhero8:  { url: "https://cdn.jsdelivr.net/gh/CloudMoonApp/web@main/260521.svg/",  label: "DecimalHero 8" },
-            decimalhero9:  { url: "https://cdn.jsdelivr.net/gh/CloudMoonApp/web@main/260605.svg/",  label: "DecimalHero 9" },
-            decimalhero10: { url: "https://cdn.jsdelivr.net/gh/CloudMoonApp/web@main/260813.svg/", label: "DecimalHero 10" },
-            decimalhero11: { url: "https://cdn.jsdelivr.net/gh/CloudMoonApp/web@main/260909.svg/", label: "DecimalHero 11" },
-            decimalhero12: { url: "https://cdn.jsdelivr.net/gh/CloudMoonApp/web@main/261014.svg", label: "DecimalHero 12" },
+        const DASHBOARD_SECTIONS = [
+            {
+                id: "decimalhero",
+                title: "DecimalHero",
+                subtitle: "(math calculations)",
+                searchUse: "math calculations decimals",
+                borderClass: "border-purple-500/50",
+                bgClass: "bg-purple-950/10",
+                textClass: "text-purple-300",
+                dragClass: "text-purple-300/60 hover:text-purple-300",
+                hrClass: "border-purple-500/30",
+                btnClass: "dh-btn bg-purple-600 hover:bg-purple-500",
+                iconColorClass: "text-purple-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>',
+                buttons: [
+                    { key: "decimalhero1",  label: "DecimalHero 1",  url: "https://decimalhero1.com/" },
+                    { key: "decimalhero2",  label: "DecimalHero 2",  url: "https://decimalhero2.com/" },
+                    { key: "decimalhero3",  label: "DecimalHero 3",  url: "https://decimalhero3.com/" },
+                    { key: "decimalhero4",  label: "DecimalHero 4",  url: "https://decimalhero4.com/" },
+                    { key: "decimalhero5",  label: "DecimalHero 5",  url: "https://decimalhero5.com/" },
+                    { key: "decimalhero6",  label: "DecimalHero 6",  url: "https://decimalhero6.com/" },
+                    { key: "decimalhero7",  label: "DecimalHero 7",  url: "https://decimalhero7.com/" },
+                    { key: "decimalhero8",  label: "DecimalHero 8",  url: "https://decimalhero8.com/" },
+                    { key: "decimalhero9",  label: "DecimalHero 9",  url: "https://decimalhero9.com/" },
+                    { key: "decimalhero10", label: "DecimalHero 10", url: "https://decimalhero10.com/" },
+                    { key: "decimalhero11", label: "DecimalHero 11", url: "https://decimalhero11.com/" },
+                    { key: "decimalhero12", label: "DecimalHero 12", url: "https://decimalhero12.com/" }
+                ]
+            },
+            {
+                id: "mathalley",
+                title: "Mathalley",
+                subtitle: "(arithmetic practice)",
+                searchUse: "arithmetic practice numbers",
+                borderClass: "border-orange-500/60",
+                bgClass: "bg-orange-500/5",
+                textClass: "text-orange-400",
+                dragClass: "text-orange-400/60 hover:text-orange-400",
+                hrClass: "border-orange-500/30",
+                btnClass: "ma-btn bg-orange-500 hover:bg-orange-400 font-semibold",
+                iconColorClass: "text-white",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>',
+                buttons: [
+                    { key: "mathalley1",  label: "Mathalley 1",  url: "https://mathalley1.com/" },
+                    { key: "mathalley2",  label: "Mathalley 2",  url: "https://mathalley2.com/" },
+                    { key: "mathalley3",  label: "Mathalley 3",  url: "https://mathalley3.com/" },
+                    { key: "mathalley4",  label: "Mathalley 4",  url: "https://mathalley4.com/" },
+                    { key: "mathalley5",  label: "Mathalley 5",  url: "https://mathalley5.com/" },
+                    { key: "mathalley6",  label: "Mathalley 6",  url: "https://mathalley6.com/" },
+                    { key: "mathalley7",  label: "Mathalley 7",  url: "https://mathalley7.com/" },
+                    { key: "mathalley8",  label: "Mathalley 8",  url: "https://mathalley8.com/" },
+                    { key: "mathalley9",  label: "Mathalley 9",  url: "https://mathalley9.com/" },
+                    { key: "mathalley10", label: "Mathalley 10", url: "https://mathalley10.com/" },
+                    { key: "mathalley11", label: "Mathalley 11", url: "https://mathalley11.com/" },
+                    { key: "mathalley12", label: "Mathalley 12", url: "https://mathalley12.com/" }
+                ]
+            },
+            {
+                id: "thatquiz",
+                title: "ThatQuiz",
+                subtitle: "(online testing and quizzes)",
+                searchUse: "testing quizzes exams",
+                borderClass: "border-pink-500/60",
+                bgClass: "bg-pink-950/10",
+                textClass: "text-pink-400",
+                dragClass: "text-pink-400/60 hover:text-pink-400",
+                hrClass: "border-pink-500/30",
+                btnClass: "tq-btn bg-pink-600 hover:bg-pink-500",
+                iconColorClass: "text-pink-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>',
+                buttons: [
+                    { key: "thatquiz1",  label: "ThatQuiz 1",  url: "https://thatquiz1.com/" },
+                    { key: "thatquiz2",  label: "ThatQuiz 2",  url: "https://thatquiz2.com/" },
+                    { key: "thatquiz3",  label: "ThatQuiz 3",  url: "https://thatquiz3.com/" },
+                    { key: "thatquiz4",  label: "ThatQuiz 4",  url: "https://thatquiz4.com/" },
+                    { key: "thatquiz5",  label: "ThatQuiz 5",  url: "https://thatquiz5.com/" },
+                    { key: "thatquiz6",  label: "ThatQuiz 6",  url: "https://thatquiz6.com/" },
+                    { key: "thatquiz7",  label: "ThatQuiz 7",  url: "https://thatquiz7.com/" },
+                    { key: "thatquiz8",  label: "ThatQuiz 8",  url: "https://thatquiz8.com/" },
+                    { key: "thatquiz9",  label: "ThatQuiz 9",  url: "https://thatquiz9.com/" },
+                    { key: "thatquiz10", label: "ThatQuiz 10", url: "https://thatquiz10.com/" },
+                    { key: "thatquiz11", label: "ThatQuiz 11", url: "https://thatquiz11.com/" },
+                    { key: "thatquiz12", label: "ThatQuiz 12", url: "https://thatquiz12.com/" }
+                ]
+            },
+            {
+                id: "mathigon",
+                title: "Mathigon",
+                subtitle: "(interactive geometry textbook)",
+                searchUse: "geometry interactive learning textbooks",
+                borderClass: "border-teal-500/60",
+                bgClass: "bg-teal-950/10",
+                textClass: "text-teal-400",
+                dragClass: "text-teal-400/60 hover:text-teal-400",
+                hrClass: "border-teal-500/30",
+                btnClass: "mg-btn bg-teal-600 hover:bg-teal-500",
+                iconColorClass: "text-teal-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>',
+                buttons: [
+                    { key: "mathigon1",  label: "Mathigon 1",  url: "https://mathigon1.com/" },
+                    { key: "mathigon2",  label: "Mathigon 2",  url: "https://mathigon2.com/" },
+                    { key: "mathigon3",  label: "Mathigon 3",  url: "https://mathigon3.com/" },
+                    { key: "mathigon4",  label: "Mathigon 4",  url: "https://mathigon4.com/" },
+                    { key: "mathigon5",  label: "Mathigon 5",  url: "https://mathigon5.com/" },
+                    { key: "mathigon6",  label: "Mathigon 6",  url: "https://mathigon6.com/" },
+                    { key: "mathigon7",  label: "Mathigon 7",  url: "https://mathigon7.com/" },
+                    { key: "mathigon8",  label: "Mathigon 8",  url: "https://mathigon8.com/" },
+                    { key: "mathigon9",  label: "Mathigon 9",  url: "https://mathigon9.com/" },
+                    { key: "mathigon10", label: "Mathigon 10", url: "https://mathigon10.com/" },
+                    { key: "mathigon11", label: "Mathigon 11", url: "https://mathigon11.com/" },
+                    { key: "mathigon12", label: "Mathigon 12", url: "https://mathigon12.com/" }
+                ]
+            },
+            {
+                id: "polypad",
+                title: "Polypad",
+                subtitle: "(visual manipulatives workspace)",
+                searchUse: "visual manipulatives workspace",
+                borderClass: "border-indigo-500/60",
+                bgClass: "bg-indigo-950/10",
+                textClass: "text-indigo-400",
+                dragClass: "text-indigo-400/60 hover:text-indigo-400",
+                hrClass: "border-indigo-500/30",
+                btnClass: "pp-btn bg-indigo-600 hover:bg-indigo-500",
+                iconColorClass: "text-indigo-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>',
+                buttons: [
+                    { key: "polypad1",  label: "Polypad 1",  url: "https://polypad1.com/" },
+                    { key: "polypad2",  label: "Polypad 2",  url: "https://polypad2.com/" },
+                    { key: "polypad3",  label: "Polypad 3",  url: "https://polypad3.com/" },
+                    { key: "polypad4",  label: "Polypad 4",  url: "https://polypad4.com/" },
+                    { key: "polypad5",  label: "Polypad 5",  url: "https://polypad5.com/" },
+                    { key: "polypad6",  label: "Polypad 6",  url: "https://polypad6.com/" },
+                    { key: "polypad7",  label: "Polypad 7",  url: "https://polypad7.com/" },
+                    { key: "polypad8",  label: "Polypad 8",  url: "https://polypad8.com/" },
+                    { key: "polypad9",  label: "Polypad 9",  url: "https://polypad9.com/" },
+                    { key: "polypad10", label: "Polypad 10", url: "https://polypad10.com/" },
+                    { key: "polypad11", label: "Polypad 11", url: "https://polypad11.com/" },
+                    { key: "polypad12", label: "Polypad 12", url: "https://polypad12.com/" }
+                ]
+            },
+            {
+                id: "topmarks",
+                title: "Topmarks",
+                subtitle: "(educational web games)",
+                searchUse: "educational games resources",
+                borderClass: "border-sky-500/60",
+                bgClass: "bg-sky-950/10",
+                textClass: "text-sky-400",
+                dragClass: "text-sky-400/60 hover:text-sky-400",
+                hrClass: "border-sky-500/30",
+                btnClass: "tm-btn bg-sky-600 hover:bg-sky-500",
+                iconColorClass: "text-sky-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>',
+                buttons: [
+                    { key: "topmarks1",  label: "Topmarks 1",  url: "https://topmarks1.com/" },
+                    { key: "topmarks2",  label: "Topmarks 2",  url: "https://topmarks2.com/" },
+                    { key: "topmarks3",  label: "Topmarks 3",  url: "https://topmarks3.com/" },
+                    { key: "topmarks4",  label: "Topmarks 4",  url: "https://topmarks4.com/" },
+                    { key: "topmarks5",  label: "Topmarks 5",  url: "https://topmarks5.com/" },
+                    { key: "topmarks6",  label: "Topmarks 6",  url: "https://topmarks6.com/" },
+                    { key: "topmarks7",  label: "Topmarks 7",  url: "https://topmarks7.com/" },
+                    { key: "topmarks8",  label: "Topmarks 8",  url: "https://topmarks8.com/" },
+                    { key: "topmarks9",  label: "Topmarks 9",  url: "https://topmarks9.com/" },
+                    { key: "topmarks10", label: "Topmarks 10", url: "https://topmarks10.com/" },
+                    { key: "topmarks11", label: "Topmarks 11", url: "https://topmarks11.com/" },
+                    { key: "topmarks12", label: "Topmarks 12", url: "https://topmarks12.com/" }
+                ]
+            },
+            {
+                id: "wyzant",
+                title: "Wyzant",
+                subtitle: "(tutoring formulas and guides)",
+                searchUse: "tutoring study guides formulas",
+                borderClass: "border-emerald-500/60",
+                bgClass: "bg-emerald-950/10",
+                textClass: "text-emerald-400",
+                dragClass: "text-emerald-400/60 hover:text-emerald-400",
+                hrClass: "border-emerald-500/30",
+                btnClass: "wz-btn bg-emerald-600 hover:bg-emerald-500",
+                iconColorClass: "text-emerald-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>',
+                buttons: [
+                    { key: "wyzant1",  label: "Wyzant 1",  url: "https://wyzant1.com/" },
+                    { key: "wyzant2",  label: "Wyzant 2",  url: "https://wyzant2.com/" },
+                    { key: "wyzant3",  label: "Wyzant 3",  url: "https://wyzant3.com/" },
+                    { key: "wyzant4",  label: "Wyzant 4",  url: "https://wyzant4.com/" },
+                    { key: "wyzant5",  label: "Wyzant 5",  url: "https://wyzant5.com/" },
+                    { key: "wyzant6",  label: "Wyzant 6",  url: "https://wyzant6.com/" },
+                    { key: "wyzant7",  label: "Wyzant 7",  url: "https://wyzant7.com/" },
+                    { key: "wyzant8",  label: "Wyzant 8",  url: "https://wyzant8.com/" },
+                    { key: "wyzant9",  label: "Wyzant 9",  url: "https://wyzant9.com/" },
+                    { key: "wyzant10", label: "Wyzant 10", url: "https://wyzant10.com/" },
+                    { key: "wyzant11", label: "Wyzant 11", url: "https://wyzant11.com/" },
+                    { key: "wyzant12", label: "Wyzant 12", url: "https://wyzant12.com/" }
+                ]
+            },
+            {
+                id: "smartwork",
+                title: "Smartwork",
+                subtitle: "(online homework portal)",
+                searchUse: "homework problem sets",
+                borderClass: "border-violet-500/60",
+                bgClass: "bg-violet-950/10",
+                textClass: "text-violet-400",
+                dragClass: "text-violet-400/60 hover:text-violet-400",
+                hrClass: "border-violet-500/30",
+                btnClass: "sw-sec-btn bg-violet-600 hover:bg-violet-500",
+                iconColorClass: "text-violet-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>',
+                buttons: [
+                    { key: "smartwork1",  label: "Smartwork 1",  url: "https://smartwork1.com/" },
+                    { key: "smartwork2",  label: "Smartwork 2",  url: "https://smartwork2.com/" },
+                    { key: "smartwork3",  label: "Smartwork 3",  url: "https://smartwork3.com/" },
+                    { key: "smartwork4",  label: "Smartwork 4",  url: "https://smartwork4.com/" },
+                    { key: "smartwork5",  label: "Smartwork 5",  url: "https://smartwork5.com/" },
+                    { key: "smartwork6",  label: "Smartwork 6",  url: "https://smartwork6.com/" },
+                    { key: "smartwork7",  label: "Smartwork 7",  url: "https://smartwork7.com/" },
+                    { key: "smartwork8",  label: "Smartwork 8",  url: "https://smartwork8.com/" },
+                    { key: "smartwork9",  label: "Smartwork 9",  url: "https://smartwork9.com/" },
+                    { key: "smartwork10", label: "Smartwork 10", url: "https://smartwork10.com/" },
+                    { key: "smartwork11", label: "Smartwork 11", url: "https://smartwork11.com/" },
+                    { key: "smartwork12", label: "Smartwork 12", url: "https://smartwork12.com/" }
+                ]
+            },
+            {
+                id: "edfinity",
+                title: "Edfinity",
+                subtitle: "(STEM course assignments)",
+                searchUse: "stem homework assessments",
+                borderClass: "border-cyan-500/60",
+                bgClass: "bg-cyan-950/10",
+                textClass: "text-cyan-400",
+                dragClass: "text-cyan-400/60 hover:text-cyan-400",
+                hrClass: "border-cyan-500/30",
+                btnClass: "ef-btn bg-cyan-600 hover:bg-cyan-500",
+                iconColorClass: "text-cyan-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>',
+                buttons: [
+                    { key: "edfinity1",  label: "Edfinity 1",  url: "https://edfinity1.com/" },
+                    { key: "edfinity2",  label: "Edfinity 2",  url: "https://edfinity2.com/" },
+                    { key: "edfinity3",  label: "Edfinity 3",  url: "https://edfinity3.com/" },
+                    { key: "edfinity4",  label: "Edfinity 4",  url: "https://edfinity4.com/" },
+                    { key: "edfinity5",  label: "Edfinity 5",  url: "https://edfinity5.com/" },
+                    { key: "edfinity6",  label: "Edfinity 6",  url: "https://edfinity6.com/" },
+                    { key: "edfinity7",  label: "Edfinity 7",  url: "https://edfinity7.com/" },
+                    { key: "edfinity8",  label: "Edfinity 8",  url: "https://edfinity8.com/" },
+                    { key: "edfinity9",  label: "Edfinity 9",  url: "https://edfinity9.com/" },
+                    { key: "edfinity10", label: "Edfinity 10", url: "https://edfinity10.com/" },
+                    { key: "edfinity11", label: "Edfinity 11", url: "https://edfinity11.com/" },
+                    { key: "edfinity12", label: "Edfinity 12", url: "https://edfinity12.com/" }
+                ]
+            },
+            {
+                id: "decktoys",
+                title: "DeckToys",
+                subtitle: "(gamified learning paths)",
+                searchUse: "learning paths gamification",
+                borderClass: "border-amber-500/60",
+                bgClass: "bg-amber-950/10",
+                textClass: "text-amber-400",
+                dragClass: "text-amber-400/60 hover:text-amber-400",
+                hrClass: "border-amber-500/30",
+                btnClass: "dt-btn bg-amber-600 hover:bg-amber-500",
+                iconColorClass: "text-amber-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>',
+                buttons: [
+                    { key: "decktoys1",  label: "DeckToys 1",  url: "https://decktoys1.com/" },
+                    { key: "decktoys2",  label: "DeckToys 2",  url: "https://decktoys2.com/" },
+                    { key: "decktoys3",  label: "DeckToys 3",  url: "https://decktoys3.com/" },
+                    { key: "decktoys4",  label: "DeckToys 4",  url: "https://decktoys4.com/" },
+                    { key: "decktoys5",  label: "DeckToys 5",  url: "https://decktoys5.com/" },
+                    { key: "decktoys6",  label: "DeckToys 6",  url: "https://decktoys6.com/" },
+                    { key: "decktoys7",  label: "DeckToys 7",  url: "https://decktoys7.com/" },
+                    { key: "decktoys8",  label: "DeckToys 8",  url: "https://decktoys8.com/" },
+                    { key: "decktoys9",  label: "DeckToys 9",  url: "https://decktoys9.com/" },
+                    { key: "decktoys10", label: "DeckToys 10", url: "https://decktoys10.com/" },
+                    { key: "decktoys11", label: "DeckToys 11", url: "https://decktoys11.com/" },
+                    { key: "decktoys12", label: "DeckToys 12", url: "https://decktoys12.com/" }
+                ]
+            },
+            {
+                id: "splashlearn",
+                title: "SplashLearn",
+                subtitle: "(fun math and reading games)",
+                searchUse: "math reading games kids",
+                borderClass: "border-lime-500/60",
+                bgClass: "bg-lime-950/10",
+                textClass: "text-lime-400",
+                dragClass: "text-lime-400/60 hover:text-lime-400",
+                hrClass: "border-lime-500/30",
+                btnClass: "sl-btn bg-lime-600 hover:bg-lime-500",
+                iconColorClass: "text-lime-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>',
+                buttons: [
+                    { key: "splashlearn1",  label: "SplashLearn 1",  url: "https://splashlearn1.com/" },
+                    { key: "splashlearn2",  label: "SplashLearn 2",  url: "https://splashlearn2.com/" },
+                    { key: "splashlearn3",  label: "SplashLearn 3",  url: "https://splashlearn3.com/" },
+                    { key: "splashlearn4",  label: "SplashLearn 4",  url: "https://splashlearn4.com/" },
+                    { key: "splashlearn5",  label: "SplashLearn 5",  url: "https://splashlearn5.com/" },
+                    { key: "splashlearn6",  label: "SplashLearn 6",  url: "https://splashlearn6.com/" },
+                    { key: "splashlearn7",  label: "SplashLearn 7",  url: "https://splashlearn7.com/" },
+                    { key: "splashlearn8",  label: "SplashLearn 8",  url: "https://splashlearn8.com/" },
+                    { key: "splashlearn9",  label: "SplashLearn 9",  url: "https://splashlearn9.com/" },
+                    { key: "splashlearn10", label: "SplashLearn 10", url: "https://splashlearn10.com/" },
+                    { key: "splashlearn11", label: "SplashLearn 11", url: "https://splashlearn11.com/" },
+                    { key: "splashlearn12", label: "SplashLearn 12", url: "https://splashlearn12.com/" }
+                ]
+            },
+            {
+                id: "plotly",
+                title: "Plotly",
+                subtitle: "(data visualization and graphs)",
+                searchUse: "data visualization graphing",
+                borderClass: "border-blue-500/60",
+                bgClass: "bg-blue-950/10",
+                textClass: "text-blue-400",
+                dragClass: "text-blue-400/60 hover:text-blue-400",
+                hrClass: "border-blue-500/30",
+                btnClass: "pl-btn bg-blue-600 hover:bg-blue-500",
+                iconColorClass: "text-blue-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>',
+                buttons: [
+                    { key: "plotly1",  label: "Plotly 1",  url: "https://plotly1.com/" },
+                    { key: "plotly2",  label: "Plotly 2",  url: "https://plotly2.com/" },
+                    { key: "plotly3",  label: "Plotly 3",  url: "https://plotly3.com/" },
+                    { key: "plotly4",  label: "Plotly 4",  url: "https://plotly4.com/" },
+                    { key: "plotly5",  label: "Plotly 5",  url: "https://plotly5.com/" },
+                    { key: "plotly6",  label: "Plotly 6",  url: "https://plotly6.com/" },
+                    { key: "plotly7",  label: "Plotly 7",  url: "https://plotly7.com/" },
+                    { key: "plotly8",  label: "Plotly 8",  url: "https://plotly8.com/" },
+                    { key: "plotly9",  label: "Plotly 9",  url: "https://plotly9.com/" },
+                    { key: "plotly10", label: "Plotly 10", url: "https://plotly10.com/" },
+                    { key: "plotly11", label: "Plotly 11", url: "https://plotly11.com/" },
+                    { key: "plotly12", label: "Plotly 12", url: "https://plotly12.com/" }
+                ]
+            },
+            {
+                id: "math3d",
+                title: "Math3D",
+                subtitle: "(three-dimensional plotting)",
+                searchUse: "three dimensional graphing",
+                borderClass: "border-fuchsia-500/60",
+                bgClass: "bg-fuchsia-950/10",
+                textClass: "text-fuchsia-400",
+                dragClass: "text-fuchsia-400/60 hover:text-fuchsia-400",
+                hrClass: "border-fuchsia-500/30",
+                btnClass: "m3d-btn bg-fuchsia-600 hover:bg-fuchsia-500",
+                iconColorClass: "text-fuchsia-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>',
+                buttons: [
+                    { key: "math3d1",  label: "Math3D 1",  url: "https://math3d1.com/" },
+                    { key: "math3d2",  label: "Math3D 2",  url: "https://math3d2.com/" },
+                    { key: "math3d3",  label: "Math3D 3",  url: "https://math3d3.com/" },
+                    { key: "math3d4",  label: "Math3D 4",  url: "https://math3d4.com/" },
+                    { key: "math3d5",  label: "Math3D 5",  url: "https://math3d5.com/" },
+                    { key: "math3d6",  label: "Math3D 6",  url: "https://math3d6.com/" },
+                    { key: "math3d7",  label: "Math3D 7",  url: "https://math3d7.com/" },
+                    { key: "math3d8",  label: "Math3D 8",  url: "https://math3d8.com/" },
+                    { key: "math3d9",  label: "Math3D 9",  url: "https://math3d9.com/" },
+                    { key: "math3d10", label: "Math3D 10", url: "https://math3d10.com/" },
+                    { key: "math3d11", label: "Math3D 11", url: "https://math3d11.com/" },
+                    { key: "math3d12", label: "Math3D 12", url: "https://math3d12.com/" }
+                ]
+            },
+            {
+                id: "excalidraw",
+                title: "Excalidraw",
+                subtitle: "(virtual whiteboarding)",
+                searchUse: "sketching whiteboarding brainstorming",
+                borderClass: "border-yellow-500/60",
+                bgClass: "bg-yellow-950/10",
+                textClass: "text-yellow-400",
+                dragClass: "text-yellow-400/60 hover:text-yellow-400",
+                hrClass: "border-yellow-500/30",
+                btnClass: "ex-btn bg-yellow-600 hover:bg-yellow-500",
+                iconColorClass: "text-yellow-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>',
+                buttons: [
+                    { key: "excalidraw1",  label: "Excalidraw 1",  url: "https://excalidraw1.com/" },
+                    { key: "excalidraw2",  label: "Excalidraw 2",  url: "https://excalidraw2.com/" },
+                    { key: "excalidraw3",  label: "Excalidraw 3",  url: "https://excalidraw3.com/" },
+                    { key: "excalidraw4",  label: "Excalidraw 4",  url: "https://excalidraw4.com/" },
+                    { key: "excalidraw5",  label: "Excalidraw 5",  url: "https://excalidraw5.com/" },
+                    { key: "excalidraw6",  label: "Excalidraw 6",  url: "https://excalidraw6.com/" },
+                    { key: "excalidraw7",  label: "Excalidraw 7",  url: "https://excalidraw7.com/" },
+                    { key: "excalidraw8",  label: "Excalidraw 8",  url: "https://excalidraw8.com/" },
+                    { key: "excalidraw9",  label: "Excalidraw 9",  url: "https://excalidraw9.com/" },
+                    { key: "excalidraw10", label: "Excalidraw 10", url: "https://excalidraw10.com/" },
+                    { key: "excalidraw11", label: "Excalidraw 11", url: "https://excalidraw11.com/" },
+                    { key: "excalidraw12", label: "Excalidraw 12", url: "https://excalidraw12.com/" }
+                ]
+            },
+            {
+                id: "flippity",
+                title: "Flippity",
+                subtitle: "(flashcards and randomizers)",
+                searchUse: "flashcards randomizers trivia",
+                borderClass: "border-orange-400/60",
+                bgClass: "bg-orange-950/10",
+                textClass: "text-orange-300",
+                dragClass: "text-orange-300/60 hover:text-orange-300",
+                hrClass: "border-orange-400/30",
+                btnClass: "fl-btn bg-orange-500 hover:bg-orange-400",
+                iconColorClass: "text-orange-100",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>',
+                buttons: [
+                    { key: "flippity1",  label: "Flippity 1",  url: "https://flippity1.com/" },
+                    { key: "flippity2",  label: "Flippity 2",  url: "https://flippity2.com/" },
+                    { key: "flippity3",  label: "Flippity 3",  url: "https://flippity3.com/" },
+                    { key: "flippity4",  label: "Flippity 4",  url: "https://flippity4.com/" },
+                    { key: "flippity5",  label: "Flippity 5",  url: "https://flippity5.com/" },
+                    { key: "flippity6",  label: "Flippity 6",  url: "https://flippity6.com/" },
+                    { key: "flippity7",  label: "Flippity 7",  url: "https://flippity7.com/" },
+                    { key: "flippity8",  label: "Flippity 8",  url: "https://flippity8.com/" },
+                    { key: "flippity9",  label: "Flippity 9",  url: "https://flippity9.com/" },
+                    { key: "flippity10", label: "Flippity 10", url: "https://flippity10.com/" },
+                    { key: "flippity11", label: "Flippity 11", url: "https://flippity11.com/" },
+                    { key: "flippity12", label: "Flippity 12", url: "https://flippity12.com/" }
+                ]
+            },
+            {
+                id: "wordwall",
+                title: "Wordwall",
+                subtitle: "(interactive word games)",
+                searchUse: "interactive vocabulary matching games",
+                borderClass: "border-blue-400/60",
+                bgClass: "bg-blue-950/10",
+                textClass: "text-blue-300",
+                dragClass: "text-blue-300/60 hover:text-blue-300",
+                hrClass: "border-blue-400/30",
+                btnClass: "ww-btn bg-blue-500 hover:bg-blue-400",
+                iconColorClass: "text-blue-100",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 10h16M10 4v16"/>',
+                buttons: [
+                    { key: "wordwall1",  label: "Wordwall 1",  url: "https://wordwall1.com/" },
+                    { key: "wordwall2",  label: "Wordwall 2",  url: "https://wordwall2.com/" },
+                    { key: "wordwall3",  label: "Wordwall 3",  url: "https://wordwall3.com/" },
+                    { key: "wordwall4",  label: "Wordwall 4",  url: "https://wordwall4.com/" },
+                    { key: "wordwall5",  label: "Wordwall 5",  url: "https://wordwall5.com/" },
+                    { key: "wordwall6",  label: "Wordwall 6",  url: "https://wordwall6.com/" },
+                    { key: "wordwall7",  label: "Wordwall 7",  url: "https://wordwall7.com/" },
+                    { key: "wordwall8",  label: "Wordwall 8",  url: "https://wordwall8.com/" },
+                    { key: "wordwall9",  label: "Wordwall 9",  url: "https://wordwall9.com/" },
+                    { key: "wordwall10", label: "Wordwall 10", url: "https://wordwall10.com/" },
+                    { key: "wordwall11", label: "Wordwall 11", url: "https://wordwall11.com/" },
+                    { key: "wordwall12", label: "Wordwall 12", url: "https://wordwall12.com/" }
+                ]
+            },
+            {
+                id: "sagemath",
+                title: "SageMath",
+                subtitle: "(advanced math software)",
+                searchUse: "advanced algebraic computations python",
+                borderClass: "border-rose-500/60",
+                bgClass: "bg-rose-950/10",
+                textClass: "text-rose-400",
+                dragClass: "text-rose-400/60 hover:text-rose-400",
+                hrClass: "border-rose-500/30",
+                btnClass: "sm-btn bg-rose-600 hover:bg-rose-500",
+                iconColorClass: "text-rose-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>',
+                buttons: [
+                    { key: "sagemath1",  label: "SageMath 1",  url: "https://sagemath1.com/" },
+                    { key: "sagemath2",  label: "SageMath 2",  url: "https://sagemath2.com/" },
+                    { key: "sagemath3",  label: "SageMath 3",  url: "https://sagemath3.com/" },
+                    { key: "sagemath4",  label: "SageMath 4",  url: "https://sagemath4.com/" },
+                    { key: "sagemath5",  label: "SageMath 5",  url: "https://sagemath5.com/" },
+                    { key: "sagemath6",  label: "SageMath 6",  url: "https://sagemath6.com/" },
+                    { key: "sagemath7",  label: "SageMath 7",  url: "https://sagemath7.com/" },
+                    { key: "sagemath8",  label: "SageMath 8",  url: "https://sagemath8.com/" },
+                    { key: "sagemath9",  label: "SageMath 9",  url: "https://sagemath9.com/" },
+                    { key: "sagemath10", label: "SageMath 10", url: "https://sagemath10.com/" },
+                    { key: "sagemath11", label: "SageMath 11", url: "https://sagemath11.com/" },
+                    { key: "sagemath12", label: "SageMath 12", url: "https://sagemath12.com/" }
+                ]
+            },
+            {
+                id: "bookwidgets",
+                title: "BookWidgets",
+                subtitle: "(digital course widgets)",
+                searchUse: "digital worksheets quizzes exercises",
+                borderClass: "border-teal-400/60",
+                bgClass: "bg-teal-950/10",
+                textClass: "text-teal-300",
+                dragClass: "text-teal-300/60 hover:text-teal-300",
+                hrClass: "border-teal-400/30",
+                btnClass: "bw-btn bg-teal-600 hover:bg-teal-500",
+                iconColorClass: "text-teal-100",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>',
+                buttons: [
+                    { key: "bookwidgets1",  label: "BookWidgets 1",  url: "https://bookwidgets1.com/" },
+                    { key: "bookwidgets2",  label: "BookWidgets 2",  url: "https://bookwidgets2.com/" },
+                    { key: "bookwidgets3",  label: "BookWidgets 3",  url: "https://bookwidgets3.com/" },
+                    { key: "bookwidgets4",  label: "BookWidgets 4",  url: "https://bookwidgets4.com/" },
+                    { key: "bookwidgets5",  label: "BookWidgets 5",  url: "https://bookwidgets5.com/" },
+                    { key: "bookwidgets6",  label: "BookWidgets 6",  url: "https://bookwidgets6.com/" },
+                    { key: "bookwidgets7",  label: "BookWidgets 7",  url: "https://bookwidgets7.com/" },
+                    { key: "bookwidgets8",  label: "BookWidgets 8",  url: "https://bookwidgets8.com/" },
+                    { key: "bookwidgets9",  label: "BookWidgets 9",  url: "https://bookwidgets9.com/" },
+                    { key: "bookwidgets10", label: "BookWidgets 10", url: "https://bookwidgets10.com/" },
+                    { key: "bookwidgets11", label: "BookWidgets 11", url: "https://bookwidgets11.com/" },
+                    { key: "bookwidgets12", label: "BookWidgets 12", url: "https://bookwidgets12.com/" }
+                ]
+            },
+            {
+                id: "canfigureit",
+                title: "CanFigureIt",
+                subtitle: "(geometry proofs and reasoning)",
+                searchUse: "geometry proofs reasoning",
+                borderClass: "border-sky-400/60",
+                bgClass: "bg-sky-950/10",
+                textClass: "text-sky-300",
+                dragClass: "text-sky-300/60 hover:text-sky-300",
+                hrClass: "border-sky-400/30",
+                btnClass: "cfi-btn bg-sky-500 hover:bg-sky-400",
+                iconColorClass: "text-sky-100",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>',
+                buttons: [
+                    { key: "canfigureit1",  label: "CanFigureIt 1",  url: "https://canfigureit1.com/" },
+                    { key: "canfigureit2",  label: "CanFigureIt 2",  url: "https://canfigureit2.com/" },
+                    { key: "canfigureit3",  label: "CanFigureIt 3",  url: "https://canfigureit3.com/" },
+                    { key: "canfigureit4",  label: "CanFigureIt 4",  url: "https://canfigureit4.com/" },
+                    { key: "canfigureit5",  label: "CanFigureIt 5",  url: "https://canfigureit5.com/" },
+                    { key: "canfigureit6",  label: "CanFigureIt 6",  url: "https://canfigureit6.com/" },
+                    { key: "canfigureit7",  label: "CanFigureIt 7",  url: "https://canfigureit7.com/" },
+                    { key: "canfigureit8",  label: "CanFigureIt 8",  url: "https://canfigureit8.com/" },
+                    { key: "canfigureit9",  label: "CanFigureIt 9",  url: "https://canfigureit9.com/" },
+                    { key: "canfigureit10", label: "CanFigureIt 10", url: "https://canfigureit10.com/" },
+                    { key: "canfigureit11", label: "CanFigureIt 11", url: "https://canfigureit11.com/" },
+                    { key: "canfigureit12", label: "CanFigureIt 12", url: "https://canfigureit12.com/" }
+                ]
+            },
+            {
+                id: "mathspace",
+                title: "Mathspace",
+                subtitle: "(online interactive math platform)",
+                searchUse: "online interactive math platform",
+                borderClass: "border-emerald-400/60",
+                bgClass: "bg-emerald-950/10",
+                textClass: "text-emerald-300",
+                dragClass: "text-emerald-300/60 hover:text-emerald-300",
+                hrClass: "border-emerald-400/30",
+                btnClass: "ms-btn bg-emerald-500 hover:bg-emerald-400",
+                iconColorClass: "text-emerald-100",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>',
+                buttons: [
+                    { key: "mathspace1",  label: "Mathspace 1",  url: "https://mathspace1.com/" },
+                    { key: "mathspace2",  label: "Mathspace 2",  url: "https://mathspace2.com/" },
+                    { key: "mathspace3",  label: "Mathspace 3",  url: "https://mathspace3.com/" },
+                    { key: "mathspace4",  label: "Mathspace 4",  url: "https://mathspace4.com/" },
+                    { key: "mathspace5",  label: "Mathspace 5",  url: "https://mathspace5.com/" },
+                    { key: "mathspace6",  label: "Mathspace 6",  url: "https://mathspace6.com/" },
+                    { key: "mathspace7",  label: "Mathspace 7",  url: "https://mathspace7.com/" },
+                    { key: "mathspace8",  label: "Mathspace 8",  url: "https://mathspace8.com/" },
+                    { key: "mathspace9",  label: "Mathspace 9",  url: "https://mathspace9.com/" },
+                    { key: "mathspace10", label: "Mathspace 10", url: "https://mathspace10.com/" },
+                    { key: "mathspace11", label: "Mathspace 11", url: "https://mathspace11.com/" },
+                    { key: "mathspace12", label: "Mathspace 12", url: "https://mathspace12.com/" }
+                ]
+            }
+        ];
 
-            // Mathalley
-            mathalley1:  { url: "https://mathalley1.com/",  label: "Mathalley 1" },
-            mathalley2:  { url: "https://mathalley2.com/",  label: "Mathalley 2" },
-            mathalley3:  { url: "https://mathalley3.com/",  label: "Mathalley 3" },
-            mathalley4:  { url: "https://mathalley4.com/",  label: "Mathalley 4" },
-            mathalley5:  { url: "https://mathalley5.com/",  label: "Mathalley 5" },
-            mathalley6:  { url: "https://mathalley6.com/",  label: "Mathalley 6" },
-            mathalley7:  { url: "https://mathalley7.com/",  label: "Mathalley 7" },
-            mathalley8:  { url: "https://mathalley8.com/",  label: "Mathalley 8" },
-            mathalley9:  { url: "https://mathalley9.com/",  label: "Mathalley 9" },
-            mathalley10: { url: "https://mathalley10.com/", label: "Mathalley 10" },
-            mathalley11: { url: "https://mathalley11.com/", label: "Mathalley 11" },
-            mathalley12: { url: "https://mathalley12.com/", label: "Mathalley 12" },
+        // Build lookup map from DASHBOARD_SECTIONS so clicks find the exact URL
+        const LINK_PRESETS = {};
+        DASHBOARD_SECTIONS.forEach(sec => {
+            sec.buttons.forEach(btn => {
+                LINK_PRESETS[btn.key] = btn;
+            });
+        });
 
-            // ThatQuiz
-            thatquiz1:  { url: "https://thatquiz1.com/",  label: "ThatQuiz 1" },
-            thatquiz2:  { url: "https://thatquiz2.com/",  label: "ThatQuiz 2" },
-            thatquiz3:  { url: "https://thatquiz3.com/",  label: "ThatQuiz 3" },
-            thatquiz4:  { url: "https://thatquiz4.com/",  label: "ThatQuiz 4" },
-            thatquiz5:  { url: "https://thatquiz5.com/",  label: "ThatQuiz 5" },
-            thatquiz6:  { url: "https://thatquiz6.com/",  label: "ThatQuiz 6" },
-            thatquiz7:  { url: "https://thatquiz7.com/",  label: "ThatQuiz 7" },
-            thatquiz8:  { url: "https://thatquiz8.com/",  label: "ThatQuiz 8" },
-            thatquiz9:  { url: "https://thatquiz9.com/",  label: "ThatQuiz 9" },
-            thatquiz10: { url: "https://thatquiz10.com/", label: "ThatQuiz 10" },
-            thatquiz11: { url: "https://thatquiz11.com/", label: "ThatQuiz 11" },
-            thatquiz12: { url: "https://thatquiz12.com/", label: "ThatQuiz 12" },
+        // Render all sections and buttons in the exact order defined in DASHBOARD_SECTIONS
+        function renderDashboardSections() {
+            const container = document.getElementById('sections-container');
+            if (!container) return;
 
-            // Mathigon
-            mathigon1:  { url: "https://mathigon1.com/",  label: "Mathigon 1" },
-            mathigon2:  { url: "https://mathigon2.com/",  label: "Mathigon 2" },
-            mathigon3:  { url: "https://mathigon3.com/",  label: "Mathigon 3" },
-            mathigon4:  { url: "https://mathigon4.com/",  label: "Mathigon 4" },
-            mathigon5:  { url: "https://mathigon5.com/",  label: "Mathigon 5" },
-            mathigon6:  { url: "https://mathigon6.com/",  label: "Mathigon 6" },
-            mathigon7:  { url: "https://mathigon7.com/",  label: "Mathigon 7" },
-            mathigon8:  { url: "https://mathigon8.com/",  label: "Mathigon 8" },
-            mathigon9:  { url: "https://mathigon9.com/",  label: "Mathigon 9" },
-            mathigon10: { url: "https://mathigon10.com/", label: "Mathigon 10" },
-            mathigon11: { url: "https://mathigon11.com/", label: "Mathigon 11" },
-            mathigon12: { url: "https://mathigon12.com/", label: "Mathigon 12" },
+            container.innerHTML = DASHBOARD_SECTIONS.map(sec => {
+                const buttonsHtml = sec.buttons.map(btn => `
+                    <button data-key="${btn.key}" class="${sec.btnClass} inline-flex items-center justify-center rounded-xl text-xs font-medium text-white h-8 px-2 transition cursor-pointer gap-1">
+                        <svg class="w-3.5 h-3.5 ${sec.iconColorClass} shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${sec.iconPath}</svg>
+                        <span>${btn.label}</span>
+                    </button>
+                `).join('');
 
-            // Polypad
-            polypad1:  { url: "https://polypad1.com/",  label: "Polypad 1" },
-            polypad2:  { url: "https://polypad2.com/",  label: "Polypad 2" },
-            polypad3:  { url: "https://polypad3.com/",  label: "Polypad 3" },
-            polypad4:  { url: "https://polypad4.com/",  label: "Polypad 4" },
-            polypad5:  { url: "https://polypad5.com/",  label: "Polypad 5" },
-            polypad6:  { url: "https://polypad6.com/",  label: "Polypad 6" },
-            polypad7:  { url: "https://polypad7.com/",  label: "Polypad 7" },
-            polypad8:  { url: "https://polypad8.com/",  label: "Polypad 8" },
-            polypad9:  { url: "https://polypad9.com/",  label: "Polypad 9" },
-            polypad10: { url: "https://polypad10.com/", label: "Polypad 10" },
-            polypad11: { url: "https://polypad11.com/", label: "Polypad 11" },
-            polypad12: { url: "https://polypad12.com/", label: "Polypad 12" },
-
-            // Topmarks
-            topmarks1:  { url: "https://topmarks1.com/",  label: "Topmarks 1" },
-            topmarks2:  { url: "https://topmarks2.com/",  label: "Topmarks 2" },
-            topmarks3:  { url: "https://topmarks3.com/",  label: "Topmarks 3" },
-            topmarks4:  { url: "https://topmarks4.com/",  label: "Topmarks 4" },
-            topmarks5:  { url: "https://topmarks5.com/",  label: "Topmarks 5" },
-            topmarks6:  { url: "https://topmarks6.com/",  label: "Topmarks 6" },
-            topmarks7:  { url: "https://topmarks7.com/",  label: "Topmarks 7" },
-            topmarks8:  { url: "https://topmarks8.com/",  label: "Topmarks 8" },
-            topmarks9:  { url: "https://topmarks9.com/",  label: "Topmarks 9" },
-            topmarks10: { url: "https://topmarks10.com/", label: "Topmarks 10" },
-            topmarks11: { url: "https://topmarks11.com/", label: "Topmarks 11" },
-            topmarks12: { url: "https://topmarks12.com/", label: "Topmarks 12" },
-
-            // Wyzant
-            wyzant1:  { url: "https://wyzant1.com/",  label: "Wyzant 1" },
-            wyzant2:  { url: "https://wyzant2.com/",  label: "Wyzant 2" },
-            wyzant3:  { url: "https://wyzant3.com/",  label: "Wyzant 3" },
-            wyzant4:  { url: "https://wyzant4.com/",  label: "Wyzant 4" },
-            wyzant5:  { url: "https://wyzant5.com/",  label: "Wyzant 5" },
-            wyzant6:  { url: "https://wyzant6.com/",  label: "Wyzant 6" },
-            wyzant7:  { url: "https://wyzant7.com/",  label: "Wyzant 7" },
-            wyzant8:  { url: "https://wyzant8.com/",  label: "Wyzant 8" },
-            wyzant9:  { url: "https://wyzant9.com/",  label: "Wyzant 9" },
-            wyzant10: { url: "https://wyzant10.com/", label: "Wyzant 10" },
-            wyzant11: { url: "https://wyzant11.com/", label: "Wyzant 11" },
-            wyzant12: { url: "https://wyzant12.com/", label: "Wyzant 12" },
-
-            // Smartwork
-            smartwork1:  { url: "https://smartwork1.com/",  label: "Smartwork 1" },
-            smartwork2:  { url: "https://smartwork2.com/",  label: "Smartwork 2" },
-            smartwork3:  { url: "https://smartwork3.com/",  label: "Smartwork 3" },
-            smartwork4:  { url: "https://smartwork4.com/",  label: "Smartwork 4" },
-            smartwork5:  { url: "https://smartwork5.com/",  label: "Smartwork 5" },
-            smartwork6:  { url: "https://smartwork6.com/",  label: "Smartwork 6" },
-            smartwork7:  { url: "https://smartwork7.com/",  label: "Smartwork 7" },
-            smartwork8:  { url: "https://smartwork8.com/",  label: "Smartwork 8" },
-            smartwork9:  { url: "https://smartwork9.com/",  label: "Smartwork 9" },
-            smartwork10: { url: "https://smartwork10.com/", label: "Smartwork 10" },
-            smartwork11: { url: "https://smartwork11.com/", label: "Smartwork 11" },
-            smartwork12: { url: "https://smartwork12.com/", label: "Smartwork 12" },
-
-            // Edfinity
-            edfinity1:  { url: "https://edfinity1.com/",  label: "Edfinity 1" },
-            edfinity2:  { url: "https://edfinity2.com/",  label: "Edfinity 2" },
-            edfinity3:  { url: "https://edfinity3.com/",  label: "Edfinity 3" },
-            edfinity4:  { url: "https://edfinity4.com/",  label: "Edfinity 4" },
-            edfinity5:  { url: "https://edfinity5.com/",  label: "Edfinity 5" },
-            edfinity6:  { url: "https://edfinity6.com/",  label: "Edfinity 6" },
-            edfinity7:  { url: "https://edfinity7.com/",  label: "Edfinity 7" },
-            edfinity8:  { url: "https://edfinity8.com/",  label: "Edfinity 8" },
-            edfinity9:  { url: "https://edfinity9.com/",  label: "Edfinity 9" },
-            edfinity10: { url: "https://edfinity10.com/", label: "Edfinity 10" },
-            edfinity11: { url: "https://edfinity11.com/", label: "Edfinity 11" },
-            edfinity12: { url: "https://edfinity12.com/", label: "Edfinity 12" },
-
-            // DeckToys
-            decktoys1:  { url: "https://decktoys1.com/",  label: "DeckToys 1" },
-            decktoys2:  { url: "https://decktoys2.com/",  label: "DeckToys 2" },
-            decktoys3:  { url: "https://decktoys3.com/",  label: "DeckToys 3" },
-            decktoys4:  { url: "https://decktoys4.com/",  label: "DeckToys 4" },
-            decktoys5:  { url: "https://decktoys5.com/",  label: "DeckToys 5" },
-            decktoys6:  { url: "https://decktoys6.com/",  label: "DeckToys 6" },
-            decktoys7:  { url: "https://decktoys7.com/",  label: "DeckToys 7" },
-            decktoys8:  { url: "https://decktoys8.com/",  label: "DeckToys 8" },
-            decktoys9:  { url: "https://decktoys9.com/",  label: "DeckToys 9" },
-            decktoys10: { url: "https://decktoys10.com/", label: "DeckToys 10" },
-            decktoys11: { url: "https://decktoys11.com/", label: "DeckToys 11" },
-            decktoys12: { url: "https://decktoys12.com/", label: "DeckToys 12" },
-
-            // SplashLearn
-            splashlearn1:  { url: "https://splashlearn1.com/",  label: "SplashLearn 1" },
-            splashlearn2:  { url: "https://splashlearn2.com/",  label: "SplashLearn 2" },
-            splashlearn3:  { url: "https://splashlearn3.com/",  label: "SplashLearn 3" },
-            splashlearn4:  { url: "https://splashlearn4.com/",  label: "SplashLearn 4" },
-            splashlearn5:  { url: "https://splashlearn5.com/",  label: "SplashLearn 5" },
-            splashlearn6:  { url: "https://splashlearn6.com/",  label: "SplashLearn 6" },
-            splashlearn7:  { url: "https://splashlearn7.com/",  label: "SplashLearn 7" },
-            splashlearn8:  { url: "https://splashlearn8.com/",  label: "SplashLearn 8" },
-            splashlearn9:  { url: "https://splashlearn9.com/",  label: "SplashLearn 9" },
-            splashlearn10: { url: "https://splashlearn10.com/", label: "SplashLearn 10" },
-            splashlearn11: { url: "https://splashlearn11.com/", label: "SplashLearn 11" },
-            splashlearn12: { url: "https://splashlearn12.com/", label: "SplashLearn 12" },
-
-            // Plotly
-            plotly1:  { url: "https://plotly1.com/",  label: "Plotly 1" },
-            plotly2:  { url: "https://plotly2.com/",  label: "Plotly 2" },
-            plotly3:  { url: "https://plotly3.com/",  label: "Plotly 3" },
-            plotly4:  { url: "https://plotly4.com/",  label: "Plotly 4" },
-            plotly5:  { url: "https://plotly5.com/",  label: "Plotly 5" },
-            plotly6:  { url: "https://plotly6.com/",  label: "Plotly 6" },
-            plotly7:  { url: "https://plotly7.com/",  label: "Plotly 7" },
-            plotly8:  { url: "https://plotly8.com/",  label: "Plotly 8" },
-            plotly9:  { url: "https://plotly9.com/",  label: "Plotly 9" },
-            plotly10: { url: "https://plotly10.com/", label: "Plotly 10" },
-            plotly11: { url: "https://plotly11.com/", label: "Plotly 11" },
-            plotly12: { url: "https://plotly12.com/", label: "Plotly 12" },
-
-            // Math3D
-            math3d1:  { url: "https://math3d1.com/",  label: "Math3D 1" },
-            math3d2:  { url: "https://math3d2.com/",  label: "Math3D 2" },
-            math3d3:  { url: "https://math3d3.com/",  label: "Math3D 3" },
-            math3d4:  { url: "https://math3d4.com/",  label: "Math3D 4" },
-            math3d5:  { url: "https://math3d5.com/",  label: "Math3D 5" },
-            math3d6:  { url: "https://math3d6.com/",  label: "Math3D 6" },
-            math3d7:  { url: "https://math3d7.com/",  label: "Math3D 7" },
-            math3d8:  { url: "https://math3d8.com/",  label: "Math3D 8" },
-            math3d9:  { url: "https://math3d9.com/",  label: "Math3D 9" },
-            math3d10: { url: "https://math3d10.com/", label: "Math3D 10" },
-            math3d11: { url: "https://math3d11.com/", label: "Math3D 11" },
-            math3d12: { url: "https://math3d12.com/", label: "Math3D 12" },
-
-            // Excalidraw
-            excalidraw1:  { url: "https://excalidraw1.com/",  label: "Excalidraw 1" },
-            excalidraw2:  { url: "https://excalidraw2.com/",  label: "Excalidraw 2" },
-            excalidraw3:  { url: "https://excalidraw3.com/",  label: "Excalidraw 3" },
-            excalidraw4:  { url: "https://excalidraw4.com/",  label: "Excalidraw 4" },
-            excalidraw5:  { url: "https://excalidraw5.com/",  label: "Excalidraw 5" },
-            excalidraw6:  { url: "https://excalidraw6.com/",  label: "Excalidraw 6" },
-            excalidraw7:  { url: "https://excalidraw7.com/",  label: "Excalidraw 7" },
-            excalidraw8:  { url: "https://excalidraw8.com/",  label: "Excalidraw 8" },
-            excalidraw9:  { url: "https://excalidraw9.com/",  label: "Excalidraw 9" },
-            excalidraw10: { url: "https://excalidraw10.com/", label: "Excalidraw 10" },
-            excalidraw11: { url: "https://excalidraw11.com/", label: "Excalidraw 11" },
-            excalidraw12: { url: "https://excalidraw12.com/", label: "Excalidraw 12" },
-
-            // Flippity
-            flippity1:  { url: "https://flippity1.com/",  label: "Flippity 1" },
-            flippity2:  { url: "https://flippity2.com/",  label: "Flippity 2" },
-            flippity3:  { url: "https://flippity3.com/",  label: "Flippity 3" },
-            flippity4:  { url: "https://flippity4.com/",  label: "Flippity 4" },
-            flippity5:  { url: "https://flippity5.com/",  label: "Flippity 5" },
-            flippity6:  { url: "https://flippity6.com/",  label: "Flippity 6" },
-            flippity7:  { url: "https://flippity7.com/",  label: "Flippity 7" },
-            flippity8:  { url: "https://flippity8.com/",  label: "Flippity 8" },
-            flippity9:  { url: "https://flippity9.com/",  label: "Flippity 9" },
-            flippity10: { url: "https://flippity10.com/", label: "Flippity 10" },
-            flippity11: { url: "https://flippity11.com/", label: "Flippity 11" },
-            flippity12: { url: "https://flippity12.com/", label: "Flippity 12" },
-
-            // Wordwall
-            wordwall1:  { url: "https://wordwall1.com/",  label: "Wordwall 1" },
-            wordwall2:  { url: "https://wordwall2.com/",  label: "Wordwall 2" },
-            wordwall3:  { url: "https://wordwall3.com/",  label: "Wordwall 3" },
-            wordwall4:  { url: "https://wordwall4.com/",  label: "Wordwall 4" },
-            wordwall5:  { url: "https://wordwall5.com/",  label: "Wordwall 5" },
-            wordwall6:  { url: "https://wordwall6.com/",  label: "Wordwall 6" },
-            wordwall7:  { url: "https://wordwall7.com/",  label: "Wordwall 7" },
-            wordwall8:  { url: "https://wordwall8.com/",  label: "Wordwall 8" },
-            wordwall9:  { url: "https://wordwall9.com/",  label: "Wordwall 9" },
-            wordwall10: { url: "https://wordwall10.com/", label: "Wordwall 10" },
-            wordwall11: { url: "https://wordwall11.com/", label: "Wordwall 11" },
-            wordwall12: { url: "https://wordwall12.com/", label: "Wordwall 12" },
-
-            // SageMath
-            sagemath1:  { url: "https://sagemath1.com/",  label: "SageMath 1" },
-            sagemath2:  { url: "https://sagemath2.com/",  label: "SageMath 2" },
-            sagemath3:  { url: "https://sagemath3.com/",  label: "SageMath 3" },
-            sagemath4:  { url: "https://sagemath4.com/",  label: "SageMath 4" },
-            sagemath5:  { url: "https://sagemath5.com/",  label: "SageMath 5" },
-            sagemath6:  { url: "https://sagemath6.com/",  label: "SageMath 6" },
-            sagemath7:  { url: "https://sagemath7.com/",  label: "SageMath 7" },
-            sagemath8:  { url: "https://sagemath8.com/",  label: "SageMath 8" },
-            sagemath9:  { url: "https://sagemath9.com/",  label: "SageMath 9" },
-            sagemath10: { url: "https://sagemath10.com/", label: "SageMath 10" },
-            sagemath11: { url: "https://sagemath11.com/", label: "SageMath 11" },
-            sagemath12: { url: "https://sagemath12.com/", label: "SageMath 12" },
-
-            // BookWidgets
-            bookwidgets1:  { url: "https://bookwidgets1.com/",  label: "BookWidgets 1" },
-            bookwidgets2:  { url: "https://bookwidgets2.com/",  label: "BookWidgets 2" },
-            bookwidgets3:  { url: "https://bookwidgets3.com/",  label: "BookWidgets 3" },
-            bookwidgets4:  { url: "https://bookwidgets4.com/",  label: "BookWidgets 4" },
-            bookwidgets5:  { url: "https://bookwidgets5.com/",  label: "BookWidgets 5" },
-            bookwidgets6:  { url: "https://bookwidgets6.com/",  label: "BookWidgets 6" },
-            bookwidgets7:  { url: "https://bookwidgets7.com/",  label: "BookWidgets 7" },
-            bookwidgets8:  { url: "https://bookwidgets8.com/",  label: "BookWidgets 8" },
-            bookwidgets9:  { url: "https://bookwidgets9.com/",  label: "BookWidgets 9" },
-            bookwidgets10: { url: "https://bookwidgets10.com/", label: "BookWidgets 10" },
-            bookwidgets11: { url: "https://bookwidgets11.com/", label: "BookWidgets 11" },
-            bookwidgets12: { url: "https://bookwidgets12.com/", label: "BookWidgets 12" },
-
-            // CanFigureIt
-            canfigureit1:  { url: "https://canfigureit1.com/",  label: "CanFigureIt 1" },
-            canfigureit2:  { url: "https://canfigureit2.com/",  label: "CanFigureIt 2" },
-            canfigureit3:  { url: "https://canfigureit3.com/",  label: "CanFigureIt 3" },
-            canfigureit4:  { url: "https://canfigureit4.com/",  label: "CanFigureIt 4" },
-            canfigureit5:  { url: "https://canfigureit5.com/",  label: "CanFigureIt 5" },
-            canfigureit6:  { url: "https://canfigureit6.com/",  label: "CanFigureIt 6" },
-            canfigureit7:  { url: "https://canfigureit7.com/",  label: "CanFigureIt 7" },
-            canfigureit8:  { url: "https://canfigureit8.com/",  label: "CanFigureIt 8" },
-            canfigureit9:  { url: "https://canfigureit9.com/",  label: "CanFigureIt 9" },
-            canfigureit10: { url: "https://canfigureit10.com/", label: "CanFigureIt 10" },
-            canfigureit11: { url: "https://canfigureit11.com/", label: "CanFigureIt 11" },
-            canfigureit12: { url: "https://canfigureit12.com/", label: "CanFigureIt 12" },
-
-            // Mathspace
-            mathspace1:  { url: "https://mathspace1.com/",  label: "Mathspace 1" },
-            mathspace2:  { url: "https://mathspace2.com/",  label: "Mathspace 2" },
-            mathspace3:  { url: "https://mathspace3.com/",  label: "Mathspace 3" },
-            mathspace4:  { url: "https://mathspace4.com/",  label: "Mathspace 4" },
-            mathspace5:  { url: "https://mathspace5.com/",  label: "Mathspace 5" },
-            mathspace6:  { url: "https://mathspace6.com/",  label: "Mathspace 6" },
-            mathspace7:  { url: "https://mathspace7.com/",  label: "Mathspace 7" },
-            mathspace8:  { url: "https://mathspace8.com/",  label: "Mathspace 8" },
-            mathspace9:  { url: "https://mathspace9.com/",  label: "Mathspace 9" },
-            mathspace10: { url: "https://mathspace10.com/", label: "Mathspace 10" },
-            mathspace11: { url: "https://mathspace11.com/", label: "Mathspace 11" },
-            mathspace12: { url: "https://mathspace12.com/", label: "Mathspace 12" }
-        };
+                return `
+                    <div draggable="true" data-section-id="${sec.id}" data-section-title="${sec.title}" data-section-use="${sec.searchUse}" class="draggable-section flex flex-col items-center w-full border ${sec.borderClass} rounded-xl p-3 ${sec.bgClass}">
+                        <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="${sec.id}-content">
+                            <div class="flex items-center gap-2">
+                                <span class="drag-handle cursor-grab active:cursor-grabbing ${sec.dragClass}" title="Drag to reorder">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/></svg>
+                                </span>
+                                <h2 class="text-sm font-bold tracking-wider uppercase ${sec.textClass} flex items-center gap-2">${sec.title} <span class="text-xs font-normal text-zinc-400 normal-case">${sec.subtitle}</span></h2>
+                            </div>
+                            <svg class="toggle-chevron w-4 h-4 ${sec.textClass} transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                        <div id="${sec.id}-content" class="w-full flex flex-col transition-all duration-200">
+                            <hr class="w-full ${sec.hrClass} my-2" />
+                            <div id="${sec.id}-buttons-container" class="flex flex-wrap justify-center gap-2 w-full">
+                                ${buttonsHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
 
         let escapePressCount = 0;
         let escapeTimer = null;
@@ -1119,14 +982,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            // Update button labels if customized in LINK_PRESETS
-            document.querySelectorAll('button[data-key]').forEach(btn => {
-                const key = btn.getAttribute('data-key');
-                const span = btn.querySelector('span');
-                if (LINK_PRESETS[key] && LINK_PRESETS[key].label && span) {
-                    span.textContent = LINK_PRESETS[key].label;
-                }
-            });
+            renderDashboardSections();
 
             // --- Drawing Overlay Logic ---
             const canvas = document.getElementById('drawing-canvas');
@@ -1724,7 +1580,7 @@
                 typing();
             }
 
-            document.querySelectorAll('.dh-btn, .ma-btn, .tq-btn, .mg-btn, .pp-btn, .tm-btn, .wz-btn, .sw-sec-btn, .ef-btn, .dt-btn, .sl-btn, .pl-btn, .m3d-btn, .ex-btn, .fl-btn, .ww-btn, .sm-btn, .bw-btn, .cfi-btn, .ms-btn').forEach(btn => {
+            document.querySelectorAll('#sections-container button[data-key]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const key = btn.getAttribute('data-key');
                     const urlInput = document.getElementById("url-target");
