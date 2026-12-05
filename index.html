@@ -137,19 +137,56 @@
                 </div>
             </div>
             <div id="date-display" class="mt-4 text-lg md:text-xl font-semibold tracking-widest uppercase opacity-75 cursor-pointer hover:text-blue-400 transition" title="Click to open Calendar">Loading Date...</div>
-            <button id="toggle-stopwatch-mode" class="mt-4 text-xs bg-white/10 hover:bg-white/20 px-3 py-1 rounded-md transition text-zinc-300 cursor-pointer">Switch to Stopwatch</button>
+            <button id="toggle-stopwatch-mode" class="mt-4 text-xs bg-white/10 hover:bg-white/20 px-3 py-1 rounded-md transition text-zinc-300 cursor-pointer">Switch to Stopwatch, Timer & Alarm</button>
         </div>
 
-        <div id="stopwatch-view" class="hidden flex-col items-center transition-transform duration-300 bg-white/[0.03] border border-white/[0.08] backdrop-blur-xl px-12 py-9 rounded-3xl shadow-2xl">
-            <div class="flex items-baseline space-x-4">
-                <span id="sw-main" class="text-7xl md:text-9xl font-extrabold tracking-tight clock-glow">00:00</span>
-                <span id="sw-ms" class="text-lg md:text-2xl font-medium opacity-60">.00</span>
+        <!-- Stopwatch / Timer / Alarm View -->
+        <div id="stopwatch-view" class="hidden flex-col items-center transition-transform duration-300 bg-white/[0.03] border border-white/[0.08] backdrop-blur-xl px-10 py-8 rounded-3xl shadow-2xl w-96">
+            <!-- Mode Switcher Tabs -->
+            <div class="flex bg-zinc-800/80 p-1 rounded-xl mb-6 w-full text-xs font-semibold">
+                <button id="tab-sw" class="flex-1 py-1.5 rounded-lg bg-blue-600 text-white transition cursor-pointer">Stopwatch</button>
+                <button id="tab-tm" class="flex-1 py-1.5 rounded-lg text-zinc-400 hover:text-white transition cursor-pointer">Timer</button>
+                <button id="tab-al" class="flex-1 py-1.5 rounded-lg text-zinc-400 hover:text-white transition cursor-pointer">Alarm</button>
             </div>
-            <div class="mt-6 flex gap-3">
-                <button id="sw-start" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg font-bold text-sm transition cursor-pointer">Start</button>
-                <button id="sw-reset" class="bg-zinc-700 hover:bg-zinc-600 text-white px-4 py-2 rounded-lg font-bold text-sm transition cursor-pointer">Reset</button>
+
+            <!-- Stopwatch Container -->
+            <div id="panel-sw" class="flex flex-col items-center w-full">
+                <div class="flex items-baseline space-x-2">
+                    <span id="sw-main" class="text-6xl md:text-8xl font-extrabold tracking-tight clock-glow">00:00</span>
+                    <span id="sw-ms" class="text-lg font-medium opacity-60">.00</span>
+                </div>
+                <div class="mt-6 flex gap-3">
+                    <button id="sw-start" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 rounded-lg font-bold text-sm transition cursor-pointer">Start</button>
+                    <button id="sw-reset" class="bg-zinc-700 hover:bg-zinc-600 text-white px-5 py-2 rounded-lg font-bold text-sm transition cursor-pointer">Reset</button>
+                </div>
             </div>
-            <button id="toggle-clock-mode" class="mt-4 text-xs bg-white/10 hover:bg-white/20 px-3 py-1 rounded-md transition text-zinc-300 cursor-pointer">Back to Clock</button>
+
+            <!-- Timer Container -->
+            <div id="panel-tm" class="hidden flex-col items-center w-full">
+                <div id="tm-display" class="text-6xl md:text-8xl font-extrabold tracking-tight clock-glow mb-4">05:00</div>
+                <div id="tm-inputs" class="flex items-center gap-2 mb-4">
+                    <input type="number" id="tm-min" value="5" min="0" max="99" class="w-16 bg-zinc-800 border border-zinc-700 rounded-lg text-center text-xl py-1 text-white focus:outline-none">
+                    <span class="text-xl font-bold">:</span>
+                    <input type="number" id="tm-sec" value="0" min="0" max="59" class="w-16 bg-zinc-800 border border-zinc-700 rounded-lg text-center text-xl py-1 text-white focus:outline-none">
+                </div>
+                <div class="flex gap-3">
+                    <button id="tm-start" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 rounded-lg font-bold text-sm transition cursor-pointer">Start Timer</button>
+                    <button id="tm-reset" class="bg-zinc-700 hover:bg-zinc-600 text-white px-5 py-2 rounded-lg font-bold text-sm transition cursor-pointer">Reset</button>
+                </div>
+            </div>
+
+            <!-- Alarm Container -->
+            <div id="panel-al" class="hidden flex-col items-center w-full">
+                <div class="text-zinc-400 text-xs mb-2 uppercase tracking-wider font-semibold">Set Alarm Time</div>
+                <input type="time" id="al-time-input" class="bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2 text-2xl font-bold text-white mb-4 focus:outline-none">
+                <div id="al-status" class="text-xs text-zinc-400 mb-4 h-4">No alarm active</div>
+                <div class="flex gap-3">
+                    <button id="al-set" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 rounded-lg font-bold text-sm transition cursor-pointer">Set Alarm</button>
+                    <button id="al-cancel" class="bg-red-600/80 hover:bg-red-500 text-white px-5 py-2 rounded-lg font-bold text-sm transition cursor-pointer hidden">Cancel</button>
+                </div>
+            </div>
+
+            <button id="toggle-clock-mode" class="mt-8 text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-md transition text-zinc-300 cursor-pointer">Back to Clock</button>
         </div>
 
         <div id="embedder-view" class="hidden flex-grow p-6 rounded-2xl overflow-auto max-w-2xl mx-auto mt-10 w-full z-10 bg-black/80 backdrop-blur-md border border-white/10 shadow-2xl text-white max-h-[85vh]">
@@ -1199,17 +1236,44 @@
                 });
             }
 
-            let swInterval = null;
-            let swSeconds = 0;
-            let swRunning = false;
+            // --- Time Utilities (Stopwatch, Timer, Alarm) ---
             const clockView = document.getElementById('clock-view');
             const stopwatchView = document.getElementById('stopwatch-view');
-            const swMain = document.getElementById('sw-main');
-            const swMs = document.getElementById('sw-ms');
-            const swStart = document.getElementById('sw-start');
-            const swReset = document.getElementById('sw-reset');
             const toggleSwBtn = document.getElementById('toggle-stopwatch-mode');
             const toggleClockBtn = document.getElementById('toggle-clock-mode');
+
+            const tabSw = document.getElementById('tab-sw');
+            const tabTm = document.getElementById('tab-tm');
+            const tabAl = document.getElementById('tab-al');
+            const panelSw = document.getElementById('panel-sw');
+            const panelTm = document.getElementById('panel-tm');
+            const panelAl = document.getElementById('panel-al');
+
+            function switchTimeTab(activeTab) {
+                [tabSw, tabTm, tabAl].forEach(t => {
+                    t.classList.remove('bg-blue-600', 'text-white');
+                    t.classList.add('text-zinc-400');
+                });
+                [panelSw, panelTm, panelAl].forEach(p => p.classList.add('hidden'));
+
+                if (activeTab === 'sw') {
+                    tabSw.classList.add('bg-blue-600', 'text-white');
+                    tabSw.classList.remove('text-zinc-400');
+                    panelSw.classList.remove('hidden');
+                } else if (activeTab === 'tm') {
+                    tabTm.classList.add('bg-blue-600', 'text-white');
+                    tabTm.classList.remove('text-zinc-400');
+                    panelTm.classList.remove('hidden');
+                } else if (activeTab === 'al') {
+                    tabAl.classList.add('bg-blue-600', 'text-white');
+                    tabAl.classList.remove('text-zinc-400');
+                    panelAl.classList.remove('hidden');
+                }
+            }
+
+            if (tabSw) tabSw.addEventListener('click', () => switchTimeTab('sw'));
+            if (tabTm) tabTm.addEventListener('click', () => switchTimeTab('tm'));
+            if (tabAl) tabAl.addEventListener('click', () => switchTimeTab('al'));
 
             if (toggleSwBtn) {
                 toggleSwBtn.addEventListener('click', () => {
@@ -1227,13 +1291,21 @@
                 });
             }
 
+            // Stopwatch Logic
+            let swInterval = null;
+            let swSeconds = 0;
+            let swRunning = false;
+            const swMain = document.getElementById('sw-main');
+            const swMs = document.getElementById('sw-ms');
+            const swStart = document.getElementById('sw-start');
+            const swReset = document.getElementById('sw-reset');
+
             if (swStart) {
                 swStart.addEventListener('click', () => {
                     if (!swRunning) {
                         swRunning = true;
                         swStart.textContent = "Pause";
                         swStart.classList.replace('bg-blue-600', 'bg-amber-600');
-                        swStart.classList.replace('hover:bg-blue-500', 'hover:bg-amber-500');
                         const startTime = Date.now() - (swSeconds * 1000);
                         swInterval = setInterval(() => {
                             const elapsed = Date.now() - startTime;
@@ -1248,7 +1320,6 @@
                         swRunning = false;
                         swStart.textContent = "Start";
                         swStart.classList.replace('bg-amber-600', 'bg-blue-600');
-                        swStart.classList.replace('hover:bg-amber-500', 'hover:bg-blue-500');
                         clearInterval(swInterval);
                     }
                 });
@@ -1261,10 +1332,127 @@
                     swSeconds = 0;
                     if (swMain) swMain.textContent = "00:00";
                     if (swMs) swMs.textContent = ".00";
-                    if (swStart) {
-                        swStart.textContent = "Start";
-                        swStart.classList.replace('bg-amber-600', 'bg-blue-600');
+                    if (swStart) { swStart.textContent = "Start"; swStart.classList.replace('bg-amber-600', 'bg-blue-600'); }
+                });
+            }
+
+            // Timer Logic
+            let tmInterval = null;
+            let tmTotalSeconds = 300;
+            let tmRunning = false;
+            const tmDisplay = document.getElementById('tm-display');
+            const tmInputs = document.getElementById('tm-inputs');
+            const tmMin = document.getElementById('tm-min');
+            const tmSec = document.getElementById('tm-sec');
+            const tmStart = document.getElementById('tm-start');
+            const tmReset = document.getElementById('tm-reset');
+
+            function updateTimerDisplay() {
+                const m = Math.floor(tmTotalSeconds / 60);
+                const s = tmTotalSeconds % 60;
+                if (tmDisplay) tmDisplay.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            }
+
+            if (tmStart) {
+                tmStart.addEventListener('click', () => {
+                    if (!tmRunning) {
+                        if (!tmInterval) {
+                            const m = parseInt(tmMin.value || 0, 10);
+                            const s = parseInt(tmSec.value || 0, 10);
+                            tmTotalSeconds = (m * 60) + s;
+                        }
+                        if (tmTotalSeconds <= 0) return;
+                        tmRunning = true;
+                        tmInputs.classList.add('hidden');
+                        tmDisplay.classList.remove('hidden');
+                        tmStart.textContent = "Pause";
+                        tmStart.classList.replace('bg-blue-600', 'bg-amber-600');
+
+                        tmInterval = setInterval(() => {
+                            if (tmTotalSeconds > 0) {
+                                tmTotalSeconds--;
+                                updateTimerDisplay();
+                            } else {
+                                clearInterval(tmInterval);
+                                tmInterval = null;
+                                tmRunning = false;
+                                tmStart.textContent = "Start Timer";
+                                tmStart.classList.replace('bg-amber-600', 'bg-blue-600');
+                                showToast("Timer Finished!", "Your countdown timer has reached zero.");
+                            }
+                        }, 1000);
+                    } else {
+                        tmRunning = false;
+                        tmStart.textContent = "Resume";
+                        tmStart.classList.replace('bg-amber-600', 'bg-blue-600');
+                        clearInterval(tmInterval);
                     }
+                });
+            }
+
+            if (tmReset) {
+                tmReset.addEventListener('click', () => {
+                    tmRunning = false;
+                    clearInterval(tmInterval);
+                    tmInterval = null;
+                    const m = parseInt(tmMin.value || 5, 10);
+                    const s = parseInt(tmSec.value || 0, 10);
+                    tmTotalSeconds = (m * 60) + s;
+                    updateTimerDisplay();
+                    tmInputs.classList.remove('hidden');
+                    tmStart.textContent = "Start Timer";
+                    tmStart.classList.replace('bg-amber-600', 'bg-blue-600');
+                });
+            }
+
+            // Alarm Logic
+            let activeAlarmTime = null;
+            let alarmInterval = null;
+            const alTimeInput = document.getElementById('al-time-input');
+            const alSet = document.getElementById('al-set');
+            const alCancel = document.getElementById('al-cancel');
+            const alStatus = document.getElementById('al-status');
+
+            if (alSet) {
+                alSet.addEventListener('click', () => {
+                    const val = alTimeInput.value;
+                    if (!val) { showToast("Error", "Please select an alarm time."); return; }
+                    activeAlarmTime = val;
+                    alStatus.textContent = `Alarm set for ${val}`;
+                    alStatus.classList.remove('text-red-400');
+                    alStatus.classList.add('text-green-400');
+                    alSet.classList.add('hidden');
+                    alCancel.classList.remove('hidden');
+                    alTimeInput.disabled = true;
+                    showToast("Alarm Active", `Alarm successfully set for ${val}`);
+
+                    if (alarmInterval) clearInterval(alarmInterval);
+                    alarmInterval = setInterval(() => {
+                        const now = new Date();
+                        const hours = String(now.getHours()).padStart(2, '0');
+                        const minutes = String(now.getMinutes()).padStart(2, '0');
+                        const currentTime = `${hours}:${minutes}`;
+
+                        if (currentTime === activeAlarmTime) {
+                            showToast("ALARM!", "Your set alarm time has been reached!");
+                            clearInterval(alarmInterval);
+                            alCancel.click();
+                        }
+                    }, 1000);
+                });
+            }
+
+            if (alCancel) {
+                alCancel.addEventListener('click', () => {
+                    activeAlarmTime = null;
+                    if (alarmInterval) clearInterval(alarmInterval);
+                    alStatus.textContent = "No alarm active";
+                    alStatus.classList.remove('text-green-400');
+                    alStatus.classList.add('text-zinc-400');
+                    alCancel.classList.add('hidden');
+                    alSet.classList.remove('hidden');
+                    alTimeInput.disabled = false;
+                    showToast("Alarm Cancelled", "The alarm has been turned off.");
                 });
             }
 
