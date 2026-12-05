@@ -44,9 +44,17 @@
             transition: all 0.15s ease;
         }
         .highlight-pulse {
-            border-color: currentColor !important;
-            box-shadow: 0 0 20px currentColor;
+            border-color: var(--glow-color) !important;
+            box-shadow: 0 0 22px var(--glow-color), inset 0 0 10px rgba(255, 255, 255, 0.05) !important;
             background-color: rgba(255, 255, 255, 0.08) !important;
+        }
+        .quick-nav-item {
+            border-left-width: 3px;
+            transition: all 0.2s ease;
+        }
+        .quick-nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 12px var(--glow-color, rgba(255,255,255,0.2));
         }
     </style>
     <script>
@@ -113,7 +121,7 @@
             <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-300">Quick Navigation</h3>
             <span class="text-xs text-zinc-500">Drag to move</span>
         </div>
-        <div id="quick-nav-list" class="flex flex-col overflow-y-auto p-2 gap-1 text-xs">
+        <div id="quick-nav-list" class="flex flex-col overflow-y-auto p-2 gap-1.5 text-xs">
             <!-- Populated dynamically -->
         </div>
     </div>
@@ -280,7 +288,7 @@
 
     <script>
         // =========================================================================
-        // SECTIONS & BUTTON LINKS (Exact 1–20 Order)
+        // SECTIONS & BUTTON LINKS (Exact 1–20 Order with Specific Border Colors)
         // =========================================================================
         const DASHBOARD_SECTIONS = [
             {
@@ -628,7 +636,7 @@
                 `).join('');
 
                 return `
-                    <div draggable="true" data-section-id="${sec.id}" data-section-title="${sec.title}" data-section-use="${sec.searchUse}" class="draggable-section flex flex-col items-center w-full border ${sec.borderClass} rounded-xl p-3 ${sec.bgClass}" style="color-scheme: dark;">
+                    <div draggable="true" data-section-id="${sec.id}" data-section-title="${sec.title}" data-section-use="${sec.searchUse}" class="draggable-section flex flex-col items-center w-full border ${sec.borderClass} rounded-xl p-3 ${sec.bgClass}" style="color-scheme: dark; --glow-color: ${sec.rawColor};">
                         <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="${sec.id}-content">
                             <div class="flex items-center gap-2">
                                 <span class="drag-handle cursor-grab active:cursor-grabbing ${sec.dragClass}" title="Drag to reorder">
@@ -650,8 +658,8 @@
 
             if (navList) {
                 navList.innerHTML = DASHBOARD_SECTIONS.map(sec => `
-                    <div data-jump-id="${sec.id}" class="quick-nav-item px-3 py-2 rounded-lg hover:bg-white/10 cursor-pointer transition flex flex-col">
-                        <span class="font-bold ${sec.textClass}">${sec.title}</span>
+                    <div data-jump-id="${sec.id}" class="quick-nav-item px-3 py-2 rounded-r-lg cursor-pointer transition flex flex-col" style="border-color: ${sec.rawColor}; --glow-color: ${sec.rawColor};">
+                        <span class="font-bold ${sec.textClass}" style="text-shadow: 0 0 10px ${sec.rawColor}60;">${sec.title}</span>
                         <span class="text-[10px] text-zinc-400">${sec.subtitle}</span>
                     </div>
                 `).join('');
@@ -769,7 +777,6 @@
                     const sectionId = item.getAttribute('data-jump-id');
                     const sectionEl = document.querySelector(`[data-section-id="${sectionId}"]`);
                     if (sectionEl) {
-                        // Ensure section content is expanded
                         const content = document.getElementById(`${sectionId}-content`);
                         const chevron = sectionEl.querySelector('.toggle-chevron');
                         if (content && content.classList.contains('hidden')) {
