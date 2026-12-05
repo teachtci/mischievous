@@ -21,7 +21,7 @@
             flex-shrink: 0;
             border-radius: 0.75rem !important;
         }
-        .draggable-section {
+        .draggable-section, .floating-panel {
             transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
         }
         .draggable-section.dragging {
@@ -44,9 +44,9 @@
             transition: all 0.15s ease;
         }
         .highlight-pulse {
-            border-color: rgba(59, 130, 246, 1) !important;
-            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
-            background-color: rgba(59, 130, 246, 0.15) !important;
+            border-color: currentColor !important;
+            box-shadow: 0 0 20px currentColor;
+            background-color: rgba(255, 255, 255, 0.08) !important;
         }
     </style>
     <script>
@@ -107,6 +107,17 @@
         <button id="draw-close" class="px-2.5 py-1 rounded-lg bg-zinc-700 hover:bg-zinc-600 text-xs font-semibold transition cursor-pointer">Done</button>
     </div>
 
+    <!-- Movable Quick Navigation Sidebar (Visible in Embedder View) -->
+    <div id="quick-nav-panel" class="hidden fixed left-5 top-24 z-40 w-64 bg-zinc-900/90 backdrop-blur-md border border-white/15 rounded-2xl shadow-2xl flex flex-col text-white max-h-[75vh]">
+        <div id="nav-drag-handle" class="flex justify-between items-center px-4 py-3 border-b border-zinc-800 cursor-grab active:cursor-grabbing bg-zinc-800/50 rounded-t-2xl">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-zinc-300">Quick Navigation</h3>
+            <span class="text-xs text-zinc-500">Drag to move</span>
+        </div>
+        <div id="quick-nav-list" class="flex flex-col overflow-y-auto p-2 gap-1 text-xs">
+            <!-- Populated dynamically -->
+        </div>
+    </div>
+
     <div class="flex-grow flex flex-col items-center justify-center relative p-4">
         
         <div id="clock-view" class="flex flex-col items-center transition-transform duration-300 bg-white/[0.03] border border-white/[0.08] backdrop-blur-xl px-12 py-9 rounded-3xl shadow-2xl">
@@ -149,12 +160,12 @@
                         </div>
                     </div>
 
-                    <!-- Search Bar positioned above DecimalHero and below the URL bar -->
+                    <!-- Search Bar positioned above sections and below the URL bar -->
                     <div class="w-full">
                         <input id="section-search-input" type="text" placeholder="Search sections by name or use (e.g. math, quizzes)..." class="flex h-9 w-full rounded-md border border-zinc-700 bg-zinc-900/90 px-3 py-1 text-xs text-white placeholder:text-zinc-400 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-500" />
                     </div>
 
-                    <!-- Draggable Sections Container (Populated dynamically in exact LINK_PRESETS order) -->
+                    <!-- Draggable Sections Container -->
                     <div id="sections-container" class="flex flex-col gap-4 w-full"></div>
                 </div>
             </div>
@@ -269,213 +280,16 @@
 
     <script>
         // =========================================================================
-        // EDIT SECTIONS AND INDIVIDUAL BUTTON LINKS HERE
-        // Both the sections and the buttons inside them render in the exact order
-        // listed below! You can reorder, add, or remove buttons or entire sections.
+        // SECTIONS & BUTTON LINKS (Exact 1–20 Order)
         // =========================================================================
         const DASHBOARD_SECTIONS = [
             {
-                id: "decimalhero",
-                title: "DecimalHero",
-                subtitle: "(math calculations)",
-                searchUse: "math calculations decimals",
-                borderClass: "border-purple-500/50",
-                bgClass: "bg-purple-950/10",
-                textClass: "text-purple-300",
-                dragClass: "text-purple-300/60 hover:text-purple-300",
-                hrClass: "border-purple-500/30",
-                btnClass: "dh-btn bg-purple-600 hover:bg-purple-500",
-                iconColorClass: "text-purple-200",
-                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>',
-                buttons: [
-                    { key: "decimalhero1",  label: "DecimalHero 1",  url: "https://decimalhero1.com/" },
-                    { key: "decimalhero2",  label: "DecimalHero 2",  url: "https://decimalhero2.com/" },
-                    { key: "decimalhero3",  label: "DecimalHero 3",  url: "https://decimalhero3.com/" },
-                    { key: "decimalhero4",  label: "DecimalHero 4",  url: "https://decimalhero4.com/" },
-                    { key: "decimalhero5",  label: "DecimalHero 5",  url: "https://decimalhero5.com/" },
-                    { key: "decimalhero6",  label: "DecimalHero 6",  url: "https://decimalhero6.com/" },
-                    { key: "decimalhero7",  label: "DecimalHero 7",  url: "https://decimalhero7.com/" },
-                    { key: "decimalhero8",  label: "DecimalHero 8",  url: "https://decimalhero8.com/" },
-                    { key: "decimalhero9",  label: "DecimalHero 9",  url: "https://decimalhero9.com/" },
-                    { key: "decimalhero10", label: "DecimalHero 10", url: "https://decimalhero10.com/" },
-                    { key: "decimalhero11", label: "DecimalHero 11", url: "https://decimalhero11.com/" },
-                    { key: "decimalhero12", label: "DecimalHero 12", url: "https://decimalhero12.com/" }
-                ]
-            },
-            {
-                id: "mathalley",
-                title: "Mathalley",
-                subtitle: "(arithmetic practice)",
-                searchUse: "arithmetic practice numbers",
-                borderClass: "border-orange-500/60",
-                bgClass: "bg-orange-500/5",
-                textClass: "text-orange-400",
-                dragClass: "text-orange-400/60 hover:text-orange-400",
-                hrClass: "border-orange-500/30",
-                btnClass: "ma-btn bg-orange-500 hover:bg-orange-400 font-semibold",
-                iconColorClass: "text-white",
-                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>',
-                buttons: [
-                    { key: "mathalley1",  label: "Mathalley 1",  url: "https://mathalley1.com/" },
-                    { key: "mathalley2",  label: "Mathalley 2",  url: "https://mathalley2.com/" },
-                    { key: "mathalley3",  label: "Mathalley 3",  url: "https://mathalley3.com/" },
-                    { key: "mathalley4",  label: "Mathalley 4",  url: "https://mathalley4.com/" },
-                    { key: "mathalley5",  label: "Mathalley 5",  url: "https://mathalley5.com/" },
-                    { key: "mathalley6",  label: "Mathalley 6",  url: "https://mathalley6.com/" },
-                    { key: "mathalley7",  label: "Mathalley 7",  url: "https://mathalley7.com/" },
-                    { key: "mathalley8",  label: "Mathalley 8",  url: "https://mathalley8.com/" },
-                    { key: "mathalley9",  label: "Mathalley 9",  url: "https://mathalley9.com/" },
-                    { key: "mathalley10", label: "Mathalley 10", url: "https://mathalley10.com/" },
-                    { key: "mathalley11", label: "Mathalley 11", url: "https://mathalley11.com/" },
-                    { key: "mathalley12", label: "Mathalley 12", url: "https://mathalley12.com/" }
-                ]
-            },
-            {
-                id: "thatquiz",
-                title: "ThatQuiz",
-                subtitle: "(online testing and quizzes)",
-                searchUse: "testing quizzes exams",
-                borderClass: "border-pink-500/60",
-                bgClass: "bg-pink-950/10",
-                textClass: "text-pink-400",
-                dragClass: "text-pink-400/60 hover:text-pink-400",
-                hrClass: "border-pink-500/30",
-                btnClass: "tq-btn bg-pink-600 hover:bg-pink-500",
-                iconColorClass: "text-pink-200",
-                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>',
-                buttons: [
-                    { key: "thatquiz1",  label: "ThatQuiz 1",  url: "https://thatquiz1.com/" },
-                    { key: "thatquiz2",  label: "ThatQuiz 2",  url: "https://thatquiz2.com/" },
-                    { key: "thatquiz3",  label: "ThatQuiz 3",  url: "https://thatquiz3.com/" },
-                    { key: "thatquiz4",  label: "ThatQuiz 4",  url: "https://thatquiz4.com/" },
-                    { key: "thatquiz5",  label: "ThatQuiz 5",  url: "https://thatquiz5.com/" },
-                    { key: "thatquiz6",  label: "ThatQuiz 6",  url: "https://thatquiz6.com/" },
-                    { key: "thatquiz7",  label: "ThatQuiz 7",  url: "https://thatquiz7.com/" },
-                    { key: "thatquiz8",  label: "ThatQuiz 8",  url: "https://thatquiz8.com/" },
-                    { key: "thatquiz9",  label: "ThatQuiz 9",  url: "https://thatquiz9.com/" },
-                    { key: "thatquiz10", label: "ThatQuiz 10", url: "https://thatquiz10.com/" },
-                    { key: "thatquiz11", label: "ThatQuiz 11", url: "https://thatquiz11.com/" },
-                    { key: "thatquiz12", label: "ThatQuiz 12", url: "https://thatquiz12.com/" }
-                ]
-            },
-            {
-                id: "mathigon",
-                title: "Mathigon",
-                subtitle: "(interactive geometry textbook)",
-                searchUse: "geometry interactive learning textbooks",
-                borderClass: "border-teal-500/60",
-                bgClass: "bg-teal-950/10",
-                textClass: "text-teal-400",
-                dragClass: "text-teal-400/60 hover:text-teal-400",
-                hrClass: "border-teal-500/30",
-                btnClass: "mg-btn bg-teal-600 hover:bg-teal-500",
-                iconColorClass: "text-teal-200",
-                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>',
-                buttons: [
-                    { key: "mathigon1",  label: "Mathigon 1",  url: "https://mathigon1.com/" },
-                    { key: "mathigon2",  label: "Mathigon 2",  url: "https://mathigon2.com/" },
-                    { key: "mathigon3",  label: "Mathigon 3",  url: "https://mathigon3.com/" },
-                    { key: "mathigon4",  label: "Mathigon 4",  url: "https://mathigon4.com/" },
-                    { key: "mathigon5",  label: "Mathigon 5",  url: "https://mathigon5.com/" },
-                    { key: "mathigon6",  label: "Mathigon 6",  url: "https://mathigon6.com/" },
-                    { key: "mathigon7",  label: "Mathigon 7",  url: "https://mathigon7.com/" },
-                    { key: "mathigon8",  label: "Mathigon 8",  url: "https://mathigon8.com/" },
-                    { key: "mathigon9",  label: "Mathigon 9",  url: "https://mathigon9.com/" },
-                    { key: "mathigon10", label: "Mathigon 10", url: "https://mathigon10.com/" },
-                    { key: "mathigon11", label: "Mathigon 11", url: "https://mathigon11.com/" },
-                    { key: "mathigon12", label: "Mathigon 12", url: "https://mathigon12.com/" }
-                ]
-            },
-            {
-                id: "polypad",
-                title: "Polypad",
-                subtitle: "(visual manipulatives workspace)",
-                searchUse: "visual manipulatives workspace",
-                borderClass: "border-indigo-500/60",
-                bgClass: "bg-indigo-950/10",
-                textClass: "text-indigo-400",
-                dragClass: "text-indigo-400/60 hover:text-indigo-400",
-                hrClass: "border-indigo-500/30",
-                btnClass: "pp-btn bg-indigo-600 hover:bg-indigo-500",
-                iconColorClass: "text-indigo-200",
-                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>',
-                buttons: [
-                    { key: "polypad1",  label: "Polypad 1",  url: "https://polypad1.com/" },
-                    { key: "polypad2",  label: "Polypad 2",  url: "https://polypad2.com/" },
-                    { key: "polypad3",  label: "Polypad 3",  url: "https://polypad3.com/" },
-                    { key: "polypad4",  label: "Polypad 4",  url: "https://polypad4.com/" },
-                    { key: "polypad5",  label: "Polypad 5",  url: "https://polypad5.com/" },
-                    { key: "polypad6",  label: "Polypad 6",  url: "https://polypad6.com/" },
-                    { key: "polypad7",  label: "Polypad 7",  url: "https://polypad7.com/" },
-                    { key: "polypad8",  label: "Polypad 8",  url: "https://polypad8.com/" },
-                    { key: "polypad9",  label: "Polypad 9",  url: "https://polypad9.com/" },
-                    { key: "polypad10", label: "Polypad 10", url: "https://polypad10.com/" },
-                    { key: "polypad11", label: "Polypad 11", url: "https://polypad11.com/" },
-                    { key: "polypad12", label: "Polypad 12", url: "https://polypad12.com/" }
-                ]
-            },
-            {
-                id: "topmarks",
-                title: "Topmarks",
-                subtitle: "(educational web games)",
-                searchUse: "educational games resources",
-                borderClass: "border-sky-500/60",
-                bgClass: "bg-sky-950/10",
-                textClass: "text-sky-400",
-                dragClass: "text-sky-400/60 hover:text-sky-400",
-                hrClass: "border-sky-500/30",
-                btnClass: "tm-btn bg-sky-600 hover:bg-sky-500",
-                iconColorClass: "text-sky-200",
-                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>',
-                buttons: [
-                    { key: "topmarks1",  label: "Topmarks 1",  url: "https://topmarks1.com/" },
-                    { key: "topmarks2",  label: "Topmarks 2",  url: "https://topmarks2.com/" },
-                    { key: "topmarks3",  label: "Topmarks 3",  url: "https://topmarks3.com/" },
-                    { key: "topmarks4",  label: "Topmarks 4",  url: "https://topmarks4.com/" },
-                    { key: "topmarks5",  label: "Topmarks 5",  url: "https://topmarks5.com/" },
-                    { key: "topmarks6",  label: "Topmarks 6",  url: "https://topmarks6.com/" },
-                    { key: "topmarks7",  label: "Topmarks 7",  url: "https://topmarks7.com/" },
-                    { key: "topmarks8",  label: "Topmarks 8",  url: "https://topmarks8.com/" },
-                    { key: "topmarks9",  label: "Topmarks 9",  url: "https://topmarks9.com/" },
-                    { key: "topmarks10", label: "Topmarks 10", url: "https://topmarks10.com/" },
-                    { key: "topmarks11", label: "Topmarks 11", url: "https://topmarks11.com/" },
-                    { key: "topmarks12", label: "Topmarks 12", url: "https://topmarks12.com/" }
-                ]
-            },
-            {
-                id: "wyzant",
-                title: "Wyzant",
-                subtitle: "(tutoring formulas and guides)",
-                searchUse: "tutoring study guides formulas",
-                borderClass: "border-emerald-500/60",
-                bgClass: "bg-emerald-950/10",
-                textClass: "text-emerald-400",
-                dragClass: "text-emerald-400/60 hover:text-emerald-400",
-                hrClass: "border-emerald-500/30",
-                btnClass: "wz-btn bg-emerald-600 hover:bg-emerald-500",
-                iconColorClass: "text-emerald-200",
-                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>',
-                buttons: [
-                    { key: "wyzant1",  label: "Wyzant 1",  url: "https://wyzant1.com/" },
-                    { key: "wyzant2",  label: "Wyzant 2",  url: "https://wyzant2.com/" },
-                    { key: "wyzant3",  label: "Wyzant 3",  url: "https://wyzant3.com/" },
-                    { key: "wyzant4",  label: "Wyzant 4",  url: "https://wyzant4.com/" },
-                    { key: "wyzant5",  label: "Wyzant 5",  url: "https://wyzant5.com/" },
-                    { key: "wyzant6",  label: "Wyzant 6",  url: "https://wyzant6.com/" },
-                    { key: "wyzant7",  label: "Wyzant 7",  url: "https://wyzant7.com/" },
-                    { key: "wyzant8",  label: "Wyzant 8",  url: "https://wyzant8.com/" },
-                    { key: "wyzant9",  label: "Wyzant 9",  url: "https://wyzant9.com/" },
-                    { key: "wyzant10", label: "Wyzant 10", url: "https://wyzant10.com/" },
-                    { key: "wyzant11", label: "Wyzant 11", url: "https://wyzant11.com/" },
-                    { key: "wyzant12", label: "Wyzant 12", url: "https://wyzant12.com/" }
-                ]
-            },
-            {
                 id: "smartwork",
-                title: "Smartwork",
+                title: "1. Smartwork",
                 subtitle: "(online homework portal)",
                 searchUse: "homework problem sets",
                 borderClass: "border-violet-500/60",
+                rawColor: "#8b5cf6",
                 bgClass: "bg-violet-950/10",
                 textClass: "text-violet-400",
                 dragClass: "text-violet-400/60 hover:text-violet-400",
@@ -483,27 +297,15 @@
                 btnClass: "sw-sec-btn bg-violet-600 hover:bg-violet-500",
                 iconColorClass: "text-violet-200",
                 iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>',
-                buttons: [
-                    { key: "smartwork1",  label: "Smartwork 1",  url: "https://smartwork1.com/" },
-                    { key: "smartwork2",  label: "Smartwork 2",  url: "https://smartwork2.com/" },
-                    { key: "smartwork3",  label: "Smartwork 3",  url: "https://smartwork3.com/" },
-                    { key: "smartwork4",  label: "Smartwork 4",  url: "https://smartwork4.com/" },
-                    { key: "smartwork5",  label: "Smartwork 5",  url: "https://smartwork5.com/" },
-                    { key: "smartwork6",  label: "Smartwork 6",  url: "https://smartwork6.com/" },
-                    { key: "smartwork7",  label: "Smartwork 7",  url: "https://smartwork7.com/" },
-                    { key: "smartwork8",  label: "Smartwork 8",  url: "https://smartwork8.com/" },
-                    { key: "smartwork9",  label: "Smartwork 9",  url: "https://smartwork9.com/" },
-                    { key: "smartwork10", label: "Smartwork 10", url: "https://smartwork10.com/" },
-                    { key: "smartwork11", label: "Smartwork 11", url: "https://smartwork11.com/" },
-                    { key: "smartwork12", label: "Smartwork 12", url: "https://smartwork12.com/" }
-                ]
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `smartwork${i+1}`, label: `Smartwork ${i+1}`, url: `https://smartwork${i+1}.com/` }))
             },
             {
                 id: "edfinity",
-                title: "Edfinity",
+                title: "2. Edfinity",
                 subtitle: "(STEM course assignments)",
                 searchUse: "stem homework assessments",
                 borderClass: "border-cyan-500/60",
+                rawColor: "#06b6d4",
                 bgClass: "bg-cyan-950/10",
                 textClass: "text-cyan-400",
                 dragClass: "text-cyan-400/60 hover:text-cyan-400",
@@ -511,27 +313,15 @@
                 btnClass: "ef-btn bg-cyan-600 hover:bg-cyan-500",
                 iconColorClass: "text-cyan-200",
                 iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>',
-                buttons: [
-                    { key: "edfinity1",  label: "Edfinity 1",  url: "https://edfinity1.com/" },
-                    { key: "edfinity2",  label: "Edfinity 2",  url: "https://edfinity2.com/" },
-                    { key: "edfinity3",  label: "Edfinity 3",  url: "https://edfinity3.com/" },
-                    { key: "edfinity4",  label: "Edfinity 4",  url: "https://edfinity4.com/" },
-                    { key: "edfinity5",  label: "Edfinity 5",  url: "https://edfinity5.com/" },
-                    { key: "edfinity6",  label: "Edfinity 6",  url: "https://edfinity6.com/" },
-                    { key: "edfinity7",  label: "Edfinity 7",  url: "https://edfinity7.com/" },
-                    { key: "edfinity8",  label: "Edfinity 8",  url: "https://edfinity8.com/" },
-                    { key: "edfinity9",  label: "Edfinity 9",  url: "https://edfinity9.com/" },
-                    { key: "edfinity10", label: "Edfinity 10", url: "https://edfinity10.com/" },
-                    { key: "edfinity11", label: "Edfinity 11", url: "https://edfinity11.com/" },
-                    { key: "edfinity12", label: "Edfinity 12", url: "https://edfinity12.com/" }
-                ]
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `edfinity${i+1}`, label: `Edfinity ${i+1}`, url: `https://edfinity${i+1}.com/` }))
             },
             {
                 id: "decktoys",
-                title: "DeckToys",
+                title: "3. DeckToys",
                 subtitle: "(gamified learning paths)",
                 searchUse: "learning paths gamification",
                 borderClass: "border-amber-500/60",
+                rawColor: "#f59e0b",
                 bgClass: "bg-amber-950/10",
                 textClass: "text-amber-400",
                 dragClass: "text-amber-400/60 hover:text-amber-400",
@@ -539,27 +329,15 @@
                 btnClass: "dt-btn bg-amber-600 hover:bg-amber-500",
                 iconColorClass: "text-amber-200",
                 iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>',
-                buttons: [
-                    { key: "decktoys1",  label: "DeckToys 1",  url: "https://decktoys1.com/" },
-                    { key: "decktoys2",  label: "DeckToys 2",  url: "https://decktoys2.com/" },
-                    { key: "decktoys3",  label: "DeckToys 3",  url: "https://decktoys3.com/" },
-                    { key: "decktoys4",  label: "DeckToys 4",  url: "https://decktoys4.com/" },
-                    { key: "decktoys5",  label: "DeckToys 5",  url: "https://decktoys5.com/" },
-                    { key: "decktoys6",  label: "DeckToys 6",  url: "https://decktoys6.com/" },
-                    { key: "decktoys7",  label: "DeckToys 7",  url: "https://decktoys7.com/" },
-                    { key: "decktoys8",  label: "DeckToys 8",  url: "https://decktoys8.com/" },
-                    { key: "decktoys9",  label: "DeckToys 9",  url: "https://decktoys9.com/" },
-                    { key: "decktoys10", label: "DeckToys 10", url: "https://decktoys10.com/" },
-                    { key: "decktoys11", label: "DeckToys 11", url: "https://decktoys11.com/" },
-                    { key: "decktoys12", label: "DeckToys 12", url: "https://decktoys12.com/" }
-                ]
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `decktoys${i+1}`, label: `DeckToys ${i+1}`, url: `https://decktoys${i+1}.com/` }))
             },
             {
                 id: "splashlearn",
-                title: "SplashLearn",
+                title: "4. SplashLearn",
                 subtitle: "(fun math and reading games)",
                 searchUse: "math reading games kids",
                 borderClass: "border-lime-500/60",
+                rawColor: "#84cc16",
                 bgClass: "bg-lime-950/10",
                 textClass: "text-lime-400",
                 dragClass: "text-lime-400/60 hover:text-lime-400",
@@ -567,27 +345,15 @@
                 btnClass: "sl-btn bg-lime-600 hover:bg-lime-500",
                 iconColorClass: "text-lime-200",
                 iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>',
-                buttons: [
-                    { key: "splashlearn1",  label: "SplashLearn 1",  url: "https://splashlearn1.com/" },
-                    { key: "splashlearn2",  label: "SplashLearn 2",  url: "https://splashlearn2.com/" },
-                    { key: "splashlearn3",  label: "SplashLearn 3",  url: "https://splashlearn3.com/" },
-                    { key: "splashlearn4",  label: "SplashLearn 4",  url: "https://splashlearn4.com/" },
-                    { key: "splashlearn5",  label: "SplashLearn 5",  url: "https://splashlearn5.com/" },
-                    { key: "splashlearn6",  label: "SplashLearn 6",  url: "https://splashlearn6.com/" },
-                    { key: "splashlearn7",  label: "SplashLearn 7",  url: "https://splashlearn7.com/" },
-                    { key: "splashlearn8",  label: "SplashLearn 8",  url: "https://splashlearn8.com/" },
-                    { key: "splashlearn9",  label: "SplashLearn 9",  url: "https://splashlearn9.com/" },
-                    { key: "splashlearn10", label: "SplashLearn 10", url: "https://splashlearn10.com/" },
-                    { key: "splashlearn11", label: "SplashLearn 11", url: "https://splashlearn11.com/" },
-                    { key: "splashlearn12", label: "SplashLearn 12", url: "https://splashlearn12.com/" }
-                ]
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `splashlearn${i+1}`, label: `SplashLearn ${i+1}`, url: `https://splashlearn${i+1}.com/` }))
             },
             {
                 id: "plotly",
-                title: "Plotly",
+                title: "5. Plotly",
                 subtitle: "(data visualization and graphs)",
                 searchUse: "data visualization graphing",
                 borderClass: "border-blue-500/60",
+                rawColor: "#3b82f6",
                 bgClass: "bg-blue-950/10",
                 textClass: "text-blue-400",
                 dragClass: "text-blue-400/60 hover:text-blue-400",
@@ -595,27 +361,15 @@
                 btnClass: "pl-btn bg-blue-600 hover:bg-blue-500",
                 iconColorClass: "text-blue-200",
                 iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>',
-                buttons: [
-                    { key: "plotly1",  label: "Plotly 1",  url: "https://plotly1.com/" },
-                    { key: "plotly2",  label: "Plotly 2",  url: "https://plotly2.com/" },
-                    { key: "plotly3",  label: "Plotly 3",  url: "https://plotly3.com/" },
-                    { key: "plotly4",  label: "Plotly 4",  url: "https://plotly4.com/" },
-                    { key: "plotly5",  label: "Plotly 5",  url: "https://plotly5.com/" },
-                    { key: "plotly6",  label: "Plotly 6",  url: "https://plotly6.com/" },
-                    { key: "plotly7",  label: "Plotly 7",  url: "https://plotly7.com/" },
-                    { key: "plotly8",  label: "Plotly 8",  url: "https://plotly8.com/" },
-                    { key: "plotly9",  label: "Plotly 9",  url: "https://plotly9.com/" },
-                    { key: "plotly10", label: "Plotly 10", url: "https://plotly10.com/" },
-                    { key: "plotly11", label: "Plotly 11", url: "https://plotly11.com/" },
-                    { key: "plotly12", label: "Plotly 12", url: "https://plotly12.com/" }
-                ]
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `plotly${i+1}`, label: `Plotly ${i+1}`, url: `https://plotly${i+1}.com/` }))
             },
             {
                 id: "math3d",
-                title: "Math3D",
+                title: "6. Math3D",
                 subtitle: "(three-dimensional plotting)",
                 searchUse: "three dimensional graphing",
                 borderClass: "border-fuchsia-500/60",
+                rawColor: "#d946ef",
                 bgClass: "bg-fuchsia-950/10",
                 textClass: "text-fuchsia-400",
                 dragClass: "text-fuchsia-400/60 hover:text-fuchsia-400",
@@ -623,27 +377,15 @@
                 btnClass: "m3d-btn bg-fuchsia-600 hover:bg-fuchsia-500",
                 iconColorClass: "text-fuchsia-200",
                 iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>',
-                buttons: [
-                    { key: "math3d1",  label: "Math3D 1",  url: "https://math3d1.com/" },
-                    { key: "math3d2",  label: "Math3D 2",  url: "https://math3d2.com/" },
-                    { key: "math3d3",  label: "Math3D 3",  url: "https://math3d3.com/" },
-                    { key: "math3d4",  label: "Math3D 4",  url: "https://math3d4.com/" },
-                    { key: "math3d5",  label: "Math3D 5",  url: "https://math3d5.com/" },
-                    { key: "math3d6",  label: "Math3D 6",  url: "https://math3d6.com/" },
-                    { key: "math3d7",  label: "Math3D 7",  url: "https://math3d7.com/" },
-                    { key: "math3d8",  label: "Math3D 8",  url: "https://math3d8.com/" },
-                    { key: "math3d9",  label: "Math3D 9",  url: "https://math3d9.com/" },
-                    { key: "math3d10", label: "Math3D 10", url: "https://math3d10.com/" },
-                    { key: "math3d11", label: "Math3D 11", url: "https://math3d11.com/" },
-                    { key: "math3d12", label: "Math3D 12", url: "https://math3d12.com/" }
-                ]
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `math3d${i+1}`, label: `Math3D ${i+1}`, url: `https://math3d${i+1}.com/` }))
             },
             {
                 id: "excalidraw",
-                title: "Excalidraw",
+                title: "7. ExcaliDraw",
                 subtitle: "(virtual whiteboarding)",
                 searchUse: "sketching whiteboarding brainstorming",
                 borderClass: "border-yellow-500/60",
+                rawColor: "#eab308",
                 bgClass: "bg-yellow-950/10",
                 textClass: "text-yellow-400",
                 dragClass: "text-yellow-400/60 hover:text-yellow-400",
@@ -651,27 +393,15 @@
                 btnClass: "ex-btn bg-yellow-600 hover:bg-yellow-500",
                 iconColorClass: "text-yellow-200",
                 iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>',
-                buttons: [
-                    { key: "excalidraw1",  label: "Excalidraw 1",  url: "https://excalidraw1.com/" },
-                    { key: "excalidraw2",  label: "Excalidraw 2",  url: "https://excalidraw2.com/" },
-                    { key: "excalidraw3",  label: "Excalidraw 3",  url: "https://excalidraw3.com/" },
-                    { key: "excalidraw4",  label: "Excalidraw 4",  url: "https://excalidraw4.com/" },
-                    { key: "excalidraw5",  label: "Excalidraw 5",  url: "https://excalidraw5.com/" },
-                    { key: "excalidraw6",  label: "Excalidraw 6",  url: "https://excalidraw6.com/" },
-                    { key: "excalidraw7",  label: "Excalidraw 7",  url: "https://excalidraw7.com/" },
-                    { key: "excalidraw8",  label: "Excalidraw 8",  url: "https://excalidraw8.com/" },
-                    { key: "excalidraw9",  label: "Excalidraw 9",  url: "https://excalidraw9.com/" },
-                    { key: "excalidraw10", label: "Excalidraw 10", url: "https://excalidraw10.com/" },
-                    { key: "excalidraw11", label: "Excalidraw 11", url: "https://excalidraw11.com/" },
-                    { key: "excalidraw12", label: "Excalidraw 12", url: "https://excalidraw12.com/" }
-                ]
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `excalidraw${i+1}`, label: `Excalidraw ${i+1}`, url: `https://excalidraw${i+1}.com/` }))
             },
             {
                 id: "flippity",
-                title: "Flippity",
+                title: "8. Flippity",
                 subtitle: "(flashcards and randomizers)",
                 searchUse: "flashcards randomizers trivia",
                 borderClass: "border-orange-400/60",
+                rawColor: "#fb923c",
                 bgClass: "bg-orange-950/10",
                 textClass: "text-orange-300",
                 dragClass: "text-orange-300/60 hover:text-orange-300",
@@ -679,27 +409,15 @@
                 btnClass: "fl-btn bg-orange-500 hover:bg-orange-400",
                 iconColorClass: "text-orange-100",
                 iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>',
-                buttons: [
-                    { key: "flippity1",  label: "Flippity 1",  url: "https://flippity1.com/" },
-                    { key: "flippity2",  label: "Flippity 2",  url: "https://flippity2.com/" },
-                    { key: "flippity3",  label: "Flippity 3",  url: "https://flippity3.com/" },
-                    { key: "flippity4",  label: "Flippity 4",  url: "https://flippity4.com/" },
-                    { key: "flippity5",  label: "Flippity 5",  url: "https://flippity5.com/" },
-                    { key: "flippity6",  label: "Flippity 6",  url: "https://flippity6.com/" },
-                    { key: "flippity7",  label: "Flippity 7",  url: "https://flippity7.com/" },
-                    { key: "flippity8",  label: "Flippity 8",  url: "https://flippity8.com/" },
-                    { key: "flippity9",  label: "Flippity 9",  url: "https://flippity9.com/" },
-                    { key: "flippity10", label: "Flippity 10", url: "https://flippity10.com/" },
-                    { key: "flippity11", label: "Flippity 11", url: "https://flippity11.com/" },
-                    { key: "flippity12", label: "Flippity 12", url: "https://flippity12.com/" }
-                ]
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `flippity${i+1}`, label: `Flippity ${i+1}`, url: `https://flippity${i+1}.com/` }))
             },
             {
                 id: "wordwall",
-                title: "Wordwall",
+                title: "9. Wordwall",
                 subtitle: "(interactive word games)",
                 searchUse: "interactive vocabulary matching games",
                 borderClass: "border-blue-400/60",
+                rawColor: "#60a5fa",
                 bgClass: "bg-blue-950/10",
                 textClass: "text-blue-300",
                 dragClass: "text-blue-300/60 hover:text-blue-300",
@@ -707,27 +425,15 @@
                 btnClass: "ww-btn bg-blue-500 hover:bg-blue-400",
                 iconColorClass: "text-blue-100",
                 iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 10h16M10 4v16"/>',
-                buttons: [
-                    { key: "wordwall1",  label: "Wordwall 1",  url: "https://wordwall1.com/" },
-                    { key: "wordwall2",  label: "Wordwall 2",  url: "https://wordwall2.com/" },
-                    { key: "wordwall3",  label: "Wordwall 3",  url: "https://wordwall3.com/" },
-                    { key: "wordwall4",  label: "Wordwall 4",  url: "https://wordwall4.com/" },
-                    { key: "wordwall5",  label: "Wordwall 5",  url: "https://wordwall5.com/" },
-                    { key: "wordwall6",  label: "Wordwall 6",  url: "https://wordwall6.com/" },
-                    { key: "wordwall7",  label: "Wordwall 7",  url: "https://wordwall7.com/" },
-                    { key: "wordwall8",  label: "Wordwall 8",  url: "https://wordwall8.com/" },
-                    { key: "wordwall9",  label: "Wordwall 9",  url: "https://wordwall9.com/" },
-                    { key: "wordwall10", label: "Wordwall 10", url: "https://wordwall10.com/" },
-                    { key: "wordwall11", label: "Wordwall 11", url: "https://wordwall11.com/" },
-                    { key: "wordwall12", label: "Wordwall 12", url: "https://wordwall12.com/" }
-                ]
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `wordwall${i+1}`, label: `Wordwall ${i+1}`, url: `https://wordwall${i+1}.com/` }))
             },
             {
                 id: "sagemath",
-                title: "SageMath",
+                title: "10. SageMath",
                 subtitle: "(advanced math software)",
                 searchUse: "advanced algebraic computations python",
                 borderClass: "border-rose-500/60",
+                rawColor: "#f43f5e",
                 bgClass: "bg-rose-950/10",
                 textClass: "text-rose-400",
                 dragClass: "text-rose-400/60 hover:text-rose-400",
@@ -735,27 +441,15 @@
                 btnClass: "sm-btn bg-rose-600 hover:bg-rose-500",
                 iconColorClass: "text-rose-200",
                 iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>',
-                buttons: [
-                    { key: "sagemath1",  label: "SageMath 1",  url: "https://sagemath1.com/" },
-                    { key: "sagemath2",  label: "SageMath 2",  url: "https://sagemath2.com/" },
-                    { key: "sagemath3",  label: "SageMath 3",  url: "https://sagemath3.com/" },
-                    { key: "sagemath4",  label: "SageMath 4",  url: "https://sagemath4.com/" },
-                    { key: "sagemath5",  label: "SageMath 5",  url: "https://sagemath5.com/" },
-                    { key: "sagemath6",  label: "SageMath 6",  url: "https://sagemath6.com/" },
-                    { key: "sagemath7",  label: "SageMath 7",  url: "https://sagemath7.com/" },
-                    { key: "sagemath8",  label: "SageMath 8",  url: "https://sagemath8.com/" },
-                    { key: "sagemath9",  label: "SageMath 9",  url: "https://sagemath9.com/" },
-                    { key: "sagemath10", label: "SageMath 10", url: "https://sagemath10.com/" },
-                    { key: "sagemath11", label: "SageMath 11", url: "https://sagemath11.com/" },
-                    { key: "sagemath12", label: "SageMath 12", url: "https://sagemath12.com/" }
-                ]
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `sagemath${i+1}`, label: `SageMath ${i+1}`, url: `https://sagemath${i+1}.com/` }))
             },
             {
                 id: "bookwidgets",
-                title: "BookWidgets",
+                title: "11. BookWidgets",
                 subtitle: "(digital course widgets)",
                 searchUse: "digital worksheets quizzes exercises",
                 borderClass: "border-teal-400/60",
+                rawColor: "#2dd4bf",
                 bgClass: "bg-teal-950/10",
                 textClass: "text-teal-300",
                 dragClass: "text-teal-300/60 hover:text-teal-300",
@@ -763,27 +457,15 @@
                 btnClass: "bw-btn bg-teal-600 hover:bg-teal-500",
                 iconColorClass: "text-teal-100",
                 iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>',
-                buttons: [
-                    { key: "bookwidgets1",  label: "BookWidgets 1",  url: "https://bookwidgets1.com/" },
-                    { key: "bookwidgets2",  label: "BookWidgets 2",  url: "https://bookwidgets2.com/" },
-                    { key: "bookwidgets3",  label: "BookWidgets 3",  url: "https://bookwidgets3.com/" },
-                    { key: "bookwidgets4",  label: "BookWidgets 4",  url: "https://bookwidgets4.com/" },
-                    { key: "bookwidgets5",  label: "BookWidgets 5",  url: "https://bookwidgets5.com/" },
-                    { key: "bookwidgets6",  label: "BookWidgets 6",  url: "https://bookwidgets6.com/" },
-                    { key: "bookwidgets7",  label: "BookWidgets 7",  url: "https://bookwidgets7.com/" },
-                    { key: "bookwidgets8",  label: "BookWidgets 8",  url: "https://bookwidgets8.com/" },
-                    { key: "bookwidgets9",  label: "BookWidgets 9",  url: "https://bookwidgets9.com/" },
-                    { key: "bookwidgets10", label: "BookWidgets 10", url: "https://bookwidgets10.com/" },
-                    { key: "bookwidgets11", label: "BookWidgets 11", url: "https://bookwidgets11.com/" },
-                    { key: "bookwidgets12", label: "BookWidgets 12", url: "https://bookwidgets12.com/" }
-                ]
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `bookwidgets${i+1}`, label: `BookWidgets ${i+1}`, url: `https://bookwidgets${i+1}.com/` }))
             },
             {
                 id: "canfigureit",
-                title: "CanFigureIt",
+                title: "12. CanFigureIt",
                 subtitle: "(geometry proofs and reasoning)",
                 searchUse: "geometry proofs reasoning",
                 borderClass: "border-sky-400/60",
+                rawColor: "#38bdf8",
                 bgClass: "bg-sky-950/10",
                 textClass: "text-sky-300",
                 dragClass: "text-sky-300/60 hover:text-sky-300",
@@ -791,27 +473,15 @@
                 btnClass: "cfi-btn bg-sky-500 hover:bg-sky-400",
                 iconColorClass: "text-sky-100",
                 iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>',
-                buttons: [
-                    { key: "canfigureit1",  label: "CanFigureIt 1",  url: "https://canfigureit1.com/" },
-                    { key: "canfigureit2",  label: "CanFigureIt 2",  url: "https://canfigureit2.com/" },
-                    { key: "canfigureit3",  label: "CanFigureIt 3",  url: "https://canfigureit3.com/" },
-                    { key: "canfigureit4",  label: "CanFigureIt 4",  url: "https://canfigureit4.com/" },
-                    { key: "canfigureit5",  label: "CanFigureIt 5",  url: "https://canfigureit5.com/" },
-                    { key: "canfigureit6",  label: "CanFigureIt 6",  url: "https://canfigureit6.com/" },
-                    { key: "canfigureit7",  label: "CanFigureIt 7",  url: "https://canfigureit7.com/" },
-                    { key: "canfigureit8",  label: "CanFigureIt 8",  url: "https://canfigureit8.com/" },
-                    { key: "canfigureit9",  label: "CanFigureIt 9",  url: "https://canfigureit9.com/" },
-                    { key: "canfigureit10", label: "CanFigureIt 10", url: "https://canfigureit10.com/" },
-                    { key: "canfigureit11", label: "CanFigureIt 11", url: "https://canfigureit11.com/" },
-                    { key: "canfigureit12", label: "CanFigureIt 12", url: "https://canfigureit12.com/" }
-                ]
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `canfigureit${i+1}`, label: `CanFigureIt ${i+1}`, url: `https://canfigureit${i+1}.com/` }))
             },
             {
                 id: "mathspace",
-                title: "Mathspace",
+                title: "13. Mathspace",
                 subtitle: "(online interactive math platform)",
                 searchUse: "online interactive math platform",
                 borderClass: "border-emerald-400/60",
+                rawColor: "#34d399",
                 bgClass: "bg-emerald-950/10",
                 textClass: "text-emerald-300",
                 dragClass: "text-emerald-300/60 hover:text-emerald-300",
@@ -819,24 +489,123 @@
                 btnClass: "ms-btn bg-emerald-500 hover:bg-emerald-400",
                 iconColorClass: "text-emerald-100",
                 iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>',
-                buttons: [
-                    { key: "mathspace1",  label: "Mathspace 1",  url: "https://mathspace1.com/" },
-                    { key: "mathspace2",  label: "Mathspace 2",  url: "https://mathspace2.com/" },
-                    { key: "mathspace3",  label: "Mathspace 3",  url: "https://mathspace3.com/" },
-                    { key: "mathspace4",  label: "Mathspace 4",  url: "https://mathspace4.com/" },
-                    { key: "mathspace5",  label: "Mathspace 5",  url: "https://mathspace5.com/" },
-                    { key: "mathspace6",  label: "Mathspace 6",  url: "https://mathspace6.com/" },
-                    { key: "mathspace7",  label: "Mathspace 7",  url: "https://mathspace7.com/" },
-                    { key: "mathspace8",  label: "Mathspace 8",  url: "https://mathspace8.com/" },
-                    { key: "mathspace9",  label: "Mathspace 9",  url: "https://mathspace9.com/" },
-                    { key: "mathspace10", label: "Mathspace 10", url: "https://mathspace10.com/" },
-                    { key: "mathspace11", label: "Mathspace 11", url: "https://mathspace11.com/" },
-                    { key: "mathspace12", label: "Mathspace 12", url: "https://mathspace12.com/" }
-                ]
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `mathspace${i+1}`, label: `Mathspace ${i+1}`, url: `https://mathspace${i+1}.com/` }))
+            },
+            {
+                id: "decimalhero",
+                title: "14. DecimalHero",
+                subtitle: "(math calculations)",
+                searchUse: "math calculations decimals",
+                borderClass: "border-purple-500/50",
+                rawColor: "#a855f7",
+                bgClass: "bg-purple-950/10",
+                textClass: "text-purple-300",
+                dragClass: "text-purple-300/60 hover:text-purple-300",
+                hrClass: "border-purple-500/30",
+                btnClass: "dh-btn bg-purple-600 hover:bg-purple-500",
+                iconColorClass: "text-purple-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>',
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `decimalhero${i+1}`, label: `DecimalHero ${i+1}`, url: `https://decimalhero${i+1}.com/` }))
+            },
+            {
+                id: "wyzant",
+                title: "15. Wyzant",
+                subtitle: "(tutoring formulas and guides)",
+                searchUse: "tutoring study guides formulas",
+                borderClass: "border-emerald-500/60",
+                rawColor: "#10b981",
+                bgClass: "bg-emerald-950/10",
+                textClass: "text-emerald-400",
+                dragClass: "text-emerald-400/60 hover:text-emerald-400",
+                hrClass: "border-emerald-500/30",
+                btnClass: "wz-btn bg-emerald-600 hover:bg-emerald-500",
+                iconColorClass: "text-emerald-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>',
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `wyzant${i+1}`, label: `Wyzant ${i+1}`, url: `https://wyzant${i+1}.com/` }))
+            },
+            {
+                id: "topmarks",
+                title: "16. Topmarks",
+                subtitle: "(educational web games)",
+                searchUse: "educational games resources",
+                borderClass: "border-sky-500/60",
+                rawColor: "#0ea5e9",
+                bgClass: "bg-sky-950/10",
+                textClass: "text-sky-400",
+                dragClass: "text-sky-400/60 hover:text-sky-400",
+                hrClass: "border-sky-500/30",
+                btnClass: "tm-btn bg-sky-600 hover:bg-sky-500",
+                iconColorClass: "text-sky-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>',
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `topmarks${i+1}`, label: `Topmarks ${i+1}`, url: `https://topmarks${i+1}.com/` }))
+            },
+            {
+                id: "mathalley",
+                title: "17. Mathalley",
+                subtitle: "(arithmetic practice)",
+                searchUse: "arithmetic practice numbers",
+                borderClass: "border-orange-500/60",
+                rawColor: "#f97316",
+                bgClass: "bg-orange-500/5",
+                textClass: "text-orange-400",
+                dragClass: "text-orange-400/60 hover:text-orange-400",
+                hrClass: "border-orange-500/30",
+                btnClass: "ma-btn bg-orange-500 hover:bg-orange-400 font-semibold",
+                iconColorClass: "text-white",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>',
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `mathalley${i+1}`, label: `Mathalley ${i+1}`, url: `https://mathalley${i+1}.com/` }))
+            },
+            {
+                id: "thatquiz",
+                title: "18. ThatQuiz",
+                subtitle: "(online testing and quizzes)",
+                searchUse: "testing quizzes exams",
+                borderClass: "border-pink-500/60",
+                rawColor: "#ec4899",
+                bgClass: "bg-pink-950/10",
+                textClass: "text-pink-400",
+                dragClass: "text-pink-400/60 hover:text-pink-400",
+                hrClass: "border-pink-500/30",
+                btnClass: "tq-btn bg-pink-600 hover:bg-pink-500",
+                iconColorClass: "text-pink-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>',
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `thatquiz${i+1}`, label: `ThatQuiz ${i+1}`, url: `https://thatquiz${i+1}.com/` }))
+            },
+            {
+                id: "polypad",
+                title: "19. Polypad",
+                subtitle: "(visual manipulatives workspace)",
+                searchUse: "visual manipulatives workspace",
+                borderClass: "border-indigo-500/60",
+                rawColor: "#6366f1",
+                bgClass: "bg-indigo-950/10",
+                textClass: "text-indigo-400",
+                dragClass: "text-indigo-400/60 hover:text-indigo-400",
+                hrClass: "border-indigo-500/30",
+                btnClass: "pp-btn bg-indigo-600 hover:bg-indigo-500",
+                iconColorClass: "text-indigo-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>',
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `polypad${i+1}`, label: `Polypad ${i+1}`, url: `https://polypad${i+1}.com/` }))
+            },
+            {
+                id: "mathigon",
+                title: "20. Mathigon",
+                subtitle: "(interactive geometry textbook)",
+                searchUse: "geometry interactive learning textbooks",
+                borderClass: "border-teal-500/60",
+                rawColor: "#14b8a6",
+                bgClass: "bg-teal-950/10",
+                textClass: "text-teal-400",
+                dragClass: "text-teal-400/60 hover:text-teal-400",
+                hrClass: "border-teal-500/30",
+                btnClass: "mg-btn bg-teal-600 hover:bg-teal-500",
+                iconColorClass: "text-teal-200",
+                iconPath: '<path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>',
+                buttons: Array.from({length: 12}, (_, i) => ({ key: `mathigon${i+1}`, label: `Mathigon ${i+1}`, url: `https://mathigon${i+1}.com/` }))
             }
         ];
 
-        // Build lookup map from DASHBOARD_SECTIONS so clicks find the exact URL
+        // Link presets map
         const LINK_PRESETS = {};
         DASHBOARD_SECTIONS.forEach(sec => {
             sec.buttons.forEach(btn => {
@@ -844,9 +613,10 @@
             });
         });
 
-        // Render all sections and buttons in the exact order defined in DASHBOARD_SECTIONS
+        // Render sections and quick navigation panel
         function renderDashboardSections() {
             const container = document.getElementById('sections-container');
+            const navList = document.getElementById('quick-nav-list');
             if (!container) return;
 
             container.innerHTML = DASHBOARD_SECTIONS.map(sec => {
@@ -858,7 +628,7 @@
                 `).join('');
 
                 return `
-                    <div draggable="true" data-section-id="${sec.id}" data-section-title="${sec.title}" data-section-use="${sec.searchUse}" class="draggable-section flex flex-col items-center w-full border ${sec.borderClass} rounded-xl p-3 ${sec.bgClass}">
+                    <div draggable="true" data-section-id="${sec.id}" data-section-title="${sec.title}" data-section-use="${sec.searchUse}" class="draggable-section flex flex-col items-center w-full border ${sec.borderClass} rounded-xl p-3 ${sec.bgClass}" style="color-scheme: dark;">
                         <div class="flex justify-between items-center w-full cursor-pointer section-toggle" data-target="${sec.id}-content">
                             <div class="flex items-center gap-2">
                                 <span class="drag-handle cursor-grab active:cursor-grabbing ${sec.dragClass}" title="Drag to reorder">
@@ -877,6 +647,15 @@
                     </div>
                 `;
             }).join('');
+
+            if (navList) {
+                navList.innerHTML = DASHBOARD_SECTIONS.map(sec => `
+                    <div data-jump-id="${sec.id}" class="quick-nav-item px-3 py-2 rounded-lg hover:bg-white/10 cursor-pointer transition flex flex-col">
+                        <span class="font-bold ${sec.textClass}">${sec.title}</span>
+                        <span class="text-[10px] text-zinc-400">${sec.subtitle}</span>
+                    </div>
+                `).join('');
+            }
         }
 
         let escapePressCount = 0;
@@ -983,6 +762,60 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             renderDashboardSections();
+
+            // --- Quick Navigation Click & Jump ---
+            document.querySelectorAll('.quick-nav-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const sectionId = item.getAttribute('data-jump-id');
+                    const sectionEl = document.querySelector(`[data-section-id="${sectionId}"]`);
+                    if (sectionEl) {
+                        // Ensure section content is expanded
+                        const content = document.getElementById(`${sectionId}-content`);
+                        const chevron = sectionEl.querySelector('.toggle-chevron');
+                        if (content && content.classList.contains('hidden')) {
+                            content.classList.remove('hidden');
+                            if (chevron) chevron.style.transform = 'rotate(0deg)';
+                        }
+                        sectionEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        sectionEl.classList.add('highlight-pulse');
+                        setTimeout(() => sectionEl.classList.remove('highlight-pulse'), 1500);
+                    }
+                });
+            });
+
+            // --- Movable Quick Navigation Panel Logic ---
+            const navPanel = document.getElementById('quick-nav-panel');
+            const navDragHandle = document.getElementById('nav-drag-handle');
+            let isNavDragging = false;
+            let navStartX, navStartY, navInitialLeft, navInitialTop;
+
+            if (navDragHandle && navPanel) {
+                navDragHandle.addEventListener('mousedown', (e) => {
+                    isNavDragging = true;
+                    navStartX = e.clientX;
+                    navStartY = e.clientY;
+                    const rect = navPanel.getBoundingClientRect();
+                    navInitialLeft = rect.left;
+                    navInitialTop = rect.top;
+                    navPanel.style.left = `${navInitialLeft}px`;
+                    navPanel.style.top = `${navInitialTop}px`;
+                    navPanel.style.bottom = 'auto';
+                    navPanel.style.right = 'auto';
+                    e.preventDefault();
+                });
+
+                window.addEventListener('mousemove', (e) => {
+                    if (!isNavDragging) return;
+                    const dx = e.clientX - navStartX;
+                    const dy = e.clientY - navStartY;
+                    navPanel.style.left = `${Math.max(10, Math.min(window.innerWidth - navPanel.offsetWidth - 10, navInitialLeft + dx))}px`;
+                    navPanel.style.top = `${Math.max(10, Math.min(window.innerHeight - navPanel.offsetHeight - 10, navInitialTop + dy))}px`;
+                });
+
+                window.addEventListener('mouseup', () => {
+                    isNavDragging = false;
+                });
+            }
 
             // --- Drawing Overlay Logic ---
             const canvas = document.getElementById('drawing-canvas');
@@ -1445,12 +1278,15 @@
             if (closeNotes && notesModal) closeNotes.addEventListener('click', () => notesModal.classList.replace('flex', 'hidden'));
 
             const timeAmpmEl = document.getElementById('am-pm-trigger');
+            const quickNavPanel = document.getElementById('quick-nav-panel');
+
             if (timeAmpmEl) {
                 timeAmpmEl.addEventListener('click', () => {
                     clockView.classList.add('hidden');
                     stopwatchView.classList.remove('flex');
                     stopwatchView.classList.add('hidden');
                     document.getElementById('embedder-view').classList.remove('hidden');
+                    if (quickNavPanel) quickNavPanel.classList.remove('hidden');
                 });
             }
 
@@ -1458,6 +1294,7 @@
             if (backToClockBtn) {
                 backToClockBtn.addEventListener('click', () => {
                     document.getElementById('embedder-view').classList.add('hidden');
+                    if (quickNavPanel) quickNavPanel.classList.add('hidden');
                     clockView.classList.remove('hidden');
                 });
             }
